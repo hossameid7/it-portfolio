@@ -1,347 +1,478 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Хоссам Эид — IT Support & System Administration</title>
-<meta name="description" content="Инженер техподдержки · Системный администратор. 8 лет опыта: ремонт, сети, серверы, видеонаблюдение.">
+<meta charset="utf-8" />
+<title>Хоссам Эид — Инженер технической поддержки · Системный администратор</title>
+<meta name="description" content="Инженер технической поддержки и системный администратор в Казани. 8+ лет опыта: техподдержка L1–L3, сети, Windows Server, Active Directory, видеонаблюдение и СКУД." />
+<meta property="og:title" content="Хоссам Эид — IT Support &amp; System Administration" />
+<meta property="og:description" content="8+ лет опыта: техподдержка L1–L3, сети, Windows Server, Active Directory, видеонаблюдение и СКУД. Казань." />
+<meta property="og:image" content="assets/portrait.jpg" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
-:root{
-  --bg:#0c1017; --bg2:#111722; --panel:#151c28; --panel2:#1a2331;
-  --ink:#e8edf3; --ink-dim:#9aa8bd; --ink-faint:#5f6d82;
-  --line:#1f2937; --line2:#2b3a4f;
-  --accent:#5b9bd5; --accent2:#6fc7c3; --accent-warm:#e0a458;
-  --mono:'JetBrains Mono',ui-monospace,monospace;
-  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-.mono{font-family:var(--mono)}
-body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
-  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
-  background-size:52px 52px;opacity:.3;
-  mask-image:radial-gradient(ellipse 75% 55% at 50% 0%,#000 30%,transparent 72%)}
-.wrap{max-width:1060px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
-
-nav{position:sticky;top:0;z-index:50;background:rgba(11,15,13,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-.logo{font-family:var(--sans);font-weight:700;font-size:16px;color:var(--ink);letter-spacing:-.3px}
-
-.logo b{color:var(--accent);font-weight:500}
-.nav-links{display:flex;gap:24px;align-items:center}
-.nav-links a{color:var(--ink-dim);text-decoration:none;font-size:13px;font-weight:500;transition:color .2s}
-.nav-links a:hover{color:var(--ink)}
-.lang-toggle{display:flex;border:1px solid var(--line2);border-radius:7px;overflow:hidden;font-family:var(--mono)}
-.lang-toggle button{background:transparent;border:none;color:var(--ink-faint);padding:5px 10px;font-size:12px;cursor:pointer;font-family:var(--mono);font-weight:500;transition:all .2s}
-.lang-toggle button.active{background:var(--accent);color:#0a1420}
-@media(max-width:680px){.nav-links a:not(.btn-cv){display:none}}
-
-.hero{padding:70px 0 50px}
-.hero-grid{display:grid;grid-template-columns:1fr auto;gap:46px;align-items:center}
-@media(max-width:760px){.hero-grid{grid-template-columns:1fr;gap:30px;text-align:center}}
-.eyebrow{font-family:var(--mono);font-size:12.5px;color:var(--accent2);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:10px}
-@media(max-width:760px){.eyebrow{justify-content:center}}
-.eyebrow::before{content:'';width:26px;height:1px;background:var(--accent2)}
-h1{font-size:clamp(34px,5.5vw,54px);font-weight:800;line-height:1.03;letter-spacing:-1.4px;margin-bottom:15px}
-h1 .grad{background:linear-gradient(120deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.hero-sub{font-size:clamp(15px,2.3vw,19px);color:var(--ink-dim);font-weight:500;margin-bottom:24px;line-height:1.45}
-.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
-@media(max-width:760px){.hero-tags{justify-content:center}}
-.htag{font-family:var(--mono);font-size:12px;color:var(--ink-dim);background:var(--panel);border:1px solid var(--line2);padding:6px 12px;border-radius:6px}
-.hero-cta{display:flex;gap:13px;flex-wrap:wrap}
-@media(max-width:760px){.hero-cta{justify-content:center}}
-.btn{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:600;padding:12px 22px;border-radius:8px;text-decoration:none;transition:all .22s;cursor:pointer;border:1px solid transparent}
-.btn-primary{background:var(--accent);color:#0a1420}
-.btn-primary:hover{background:#72adde;transform:translateY(-2px);box-shadow:0 10px 28px -8px rgba(91,155,213,.45)}
-.btn-ghost{background:transparent;border-color:var(--line2);color:var(--ink)}
-.btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
-
-.portrait{position:relative;width:200px;height:200px;flex-shrink:0;margin:0 auto}
-.portrait img{width:100%;height:100%;object-fit:cover;border-radius:20px;border:1px solid var(--line2);position:relative;z-index:2}
-.portrait::after{content:'';position:absolute;inset:-2px;border-radius:22px;background:linear-gradient(135deg,var(--accent),var(--accent2));opacity:.35;filter:blur(16px);z-index:1}
-.portrait .badge{position:absolute;bottom:-10px;right:-10px;z-index:3;background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:7px 12px;font-family:var(--mono);font-size:11px;color:var(--accent2);display:flex;align-items:center;gap:6px}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-
-.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:13px;overflow:hidden;margin-top:48px}
-@media(max-width:680px){.metrics{grid-template-columns:repeat(2,1fr)}}
-.metric{background:var(--panel);padding:22px 16px;text-align:center;transition:background .25s}
-.metric:hover{background:var(--panel2)}
-.metric .num{font-family:var(--mono);font-size:26px;font-weight:700;color:var(--ink);letter-spacing:-1px}
-.metric .num .u{color:var(--accent);font-size:17px}
-.metric .lbl{font-size:11.5px;color:var(--ink-faint);margin-top:5px}
-
-section{padding:60px 0}
-.sec-head{display:flex;align-items:baseline;gap:15px;margin-bottom:34px}
-.sec-num{font-family:var(--mono);font-size:13px;color:var(--accent);font-weight:500}
-.sec-num::before{content:'// '}
-.sec-title{font-size:clamp(23px,3.3vw,30px);font-weight:700;letter-spacing:-.5px}
-.sec-line{flex:1;height:1px;background:var(--line);align-self:center}
-
-.about-text{font-size:16px;color:var(--ink-dim);max-width:750px;line-height:1.72}
-.about-text strong{color:var(--ink);font-weight:600}
-.about-highlights{display:flex;flex-wrap:wrap;gap:11px;margin-top:24px}
-.ahl{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--ink-dim);background:var(--panel);border:1px solid var(--line);padding:9px 14px;border-radius:8px}
-.ahl svg{width:15px;height:15px;flex-shrink:0}
-
-/* services grid */
-.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.svc{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:24px;transition:all .26s;position:relative;overflow:hidden}
-.svc::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--accent),var(--accent2));opacity:0;transition:opacity .26s}
-.svc:hover{border-color:var(--line2);transform:translateY(-3px);background:var(--panel2)}
-.svc:hover::before{opacity:1}
-.svc-ic{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,rgba(91,155,213,.14),rgba(111,199,195,.12));border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:15px}
-.svc h3{font-size:16px;font-weight:700;margin-bottom:10px;letter-spacing:-.2px}
-.svc ul{list-style:none}
-.svc li{font-size:13.5px;color:var(--ink-dim);line-height:1.5;padding-left:16px;position:relative;margin-bottom:6px}
-.svc li::before{content:'▸';position:absolute;left:0;color:var(--accent)}
-
-/* skills */
-.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.skill-cat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
-.skill-cat h4{font-family:var(--mono);font-size:12px;color:var(--accent2);text-transform:uppercase;letter-spacing:.8px;margin-bottom:14px;display:flex;align-items:center;gap:8px}
-.skill-cat h4::before{content:'▹';color:var(--accent)}
-.skill-tags{display:flex;flex-wrap:wrap;gap:8px}
-.skill-tags span{font-size:12.5px;color:var(--ink-dim);background:var(--bg2);border:1px solid var(--line2);padding:5px 11px;border-radius:6px;transition:all .2s}
-.skill-tags span:hover{color:var(--ink);border-color:var(--accent);background:var(--panel2)}
-
-/* timeline */
-.tl{position:relative;padding-left:28px}
-.tl::before{content:'';position:absolute;left:6px;top:6px;bottom:6px;width:1px;background:var(--line2)}
-.tl-item{position:relative;margin-bottom:30px}
-.tl-item::before{content:'';position:absolute;left:-27px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
-.tl-item.edu::before{border-color:var(--accent2)}
-.tl-date{font-family:var(--mono);font-size:12px;color:var(--ink-faint);margin-bottom:4px}
-.tl-item h4{font-size:16.5px;font-weight:700;margin-bottom:3px}
-.tl-item .org{font-size:13.5px;color:var(--accent);margin-bottom:8px}
-.tl-item p{font-size:13.5px;color:var(--ink-dim);line-height:1.6;margin-bottom:5px}
-.tl-item .hon{color:var(--accent-warm);font-weight:600;font-size:13px}
-
-/* contact */
-.contact{text-align:center;padding:70px 0 40px}
-.contact h2{font-size:clamp(26px,4vw,36px);font-weight:800;letter-spacing:-1px;margin-bottom:13px}
-.contact .grad{background:linear-gradient(120deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.contact p{color:var(--ink-dim);font-size:15.5px;margin-bottom:30px;max-width:480px;margin-left:auto;margin-right:auto}
-.contact-links{display:flex;gap:13px;justify-content:center;flex-wrap:wrap}
-.clink{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:500;color:var(--ink);background:var(--panel);border:1px solid var(--line2);padding:12px 20px;border-radius:9px;text-decoration:none;transition:all .22s}
-.clink:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
-.clink svg{width:17px;height:17px}
-
-footer{border-top:1px solid var(--line);padding:26px 0;text-align:center}
-footer p{font-family:var(--mono);font-size:12px;color:var(--ink-faint)}
-
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
-.reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
-
-[data-en]{display:none}
-body.en [data-ru]{display:none}
-body.en [data-en]{display:revert}
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  img, svg { max-width: 100%; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #FFFFFF; color: #0F1720; font-family: 'Golos Text', -apple-system, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: #1A56A8; }
+  a:hover { color: #0E3D7D; }
+  [data-en] { display: none; }
+  body.en [data-ru] { display: none; }
+  body.en [data-en] { display: revert; }
+  @media (max-width: 760px) { [data-nav-link] { display: none; } }
+  @media (max-width: 640px) { [data-tl-row] { grid-template-columns: 1fr !important; } }
+  @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.hv1:hover{background:#1B87BB}
+.hv2:hover{background:#1DB954}
+.hv3:hover{border-color:#1A56A8;color:#1A56A8}
+.hv4:hover{background:#0E3D7D;border-color:#0E3D7D}
+.hv5:hover{border-color:#C3D2E8;box-shadow:0 10px 30px -18px rgba(15,23,32,.35)}
+.hv6:hover{border-color:#25D366;color:#128C4A}
+  .langbtn{background:transparent;color:#8A96A3;border:none;padding:6px 11px;font-size:12px;font-weight:500;font-family:'JetBrains Mono',monospace;cursor:pointer;transition:all .18s}
+  .langbtn.active{background:#1A56A8;color:#FFFFFF}
 </style>
+
 </head>
 <body class="ru">
 
-<nav>
-  <div class="wrap">
-    <div class="logo">Хоссам Эид<b> · IT</b></div>
-    <div class="nav-links">
-      <a href="#about" data-ru>О себе</a><a href="#about" data-en>About</a>
-      <a href="#services" data-ru>Услуги</a><a href="#services" data-en>Services</a>
-      <a href="#skills" data-ru>Навыки</a><a href="#skills" data-en>Skills</a>
-      <a href="#contact" data-ru>Контакты</a><a href="#contact" data-en>Contact</a>
-      <div class="lang-toggle">
-        <button id="ru-btn" class="active" onclick="setLang('ru')">RU</button>
-        <button id="en-btn" onclick="setLang('en')">EN</button>
+
+<div style="background:#FFFFFF;color:#0F1720;font-family:'Golos Text',sans-serif;line-height:1.6;overflow-x:hidden">
+
+<div style="background:#FFFFFF;color:#0F1720;border-bottom:1px solid #E6EAF0">
+  <div style="max-width:1080px;margin:0 auto;padding:9px clamp(16px,4vw,28px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+    <div style="display:flex;align-items:center;gap:9px;font-size:13px;color:#5A6875">
+      <span style="width:7px;height:7px;border-radius:50%;background:#22C55E;display:block;animation:pulseDot 2s infinite"></span>
+      <span data-ru>Открыт к работе · Казань, переезд и командировки</span><span data-en>Open to work · Kazan, relocation &amp; business trips</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <a href="https://t.me/enghossameid" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:#FFFFFF;background:#229ED9;border-radius:7px;padding:7px 13px;text-decoration:none" class="hv1">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.24 1.07-.88 1.33-1.78.83l-4.92-3.63-2.37 2.28c-.26.26-.48.48-.99.48l.35-5.02 9.13-8.25c.4-.35-.09-.55-.62-.2L6.22 12.99 1.37 11.47c-1.05-.33-1.07-1.05.22-1.56L20.54 2.6c.88-.32 1.65.2 1.36 1.7Z"></path></svg>
+        Telegram
+      </a>
+      <a href="https://wa.me/79272478920" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:#FFFFFF;background:#25D366;border-radius:7px;padding:7px 13px;text-decoration:none" class="hv2">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.6 2 2.18 6.42 2.18 11.86c0 1.74.46 3.44 1.32 4.94L2 22l5.36-1.4a9.85 9.85 0 0 0 4.68 1.19h.01c5.43 0 9.85-4.42 9.85-9.86C21.9 6.42 17.47 2 12.04 2Zm5.77 14.09c-.24.68-1.4 1.3-1.94 1.35-.52.05-1 .24-3.37-.7-2.83-1.12-4.63-3.99-4.77-4.18-.14-.19-1.14-1.52-1.14-2.9 0-1.38.72-2.06.98-2.34.26-.28.56-.35.75-.35.19 0 .38 0 .54.01.17.01.41-.07.64.49.24.57.81 1.96.88 2.1.07.14.12.31.02.5-.09.19-.14.31-.28.47-.14.16-.3.36-.42.48-.14.14-.29.29-.12.57.16.28.73 1.2 1.56 1.95 1.07.95 1.98 1.25 2.26 1.39.28.14.44.12.61-.07.16-.19.7-.82.89-1.1.19-.28.37-.23.63-.14.26.09 1.65.78 1.93.92.28.14.47.21.54.33.07.12.07.68-.17 1.35Z"></path></svg>
+        WhatsApp
+      </a>
+      <a href="tel:+79272478920" style="display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:500;color:#3D4A57;background:#FFFFFF;border:1px solid #D9DFE8;border-radius:7px;padding:6px 13px;text-decoration:none" class="hv3">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        +7 927 247-89-20
+      </a>
+      <a href="mailto:hossameid752@gmail.com" style="display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:500;color:#3D4A57;background:#FFFFFF;border:1px solid #D9DFE8;border-radius:7px;padding:6px 13px;text-decoration:none" class="hv3">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M22 7l-10 5L2 7"></path></svg>
+        Email
+      </a>
+    </div>
+  </div>
+</div>
+
+<nav style="position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid #E6EAF0">
+  <div style="max-width:1080px;margin:0 auto;padding:0 clamp(16px,4vw,28px);min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+    <a href="#top" style="font-weight:700;font-size:16px;letter-spacing:-.3px;color:#0F1720;text-decoration:none">Хоссам Эид<span style="color:#1A56A8;font-weight:500"> · IT</span></a>
+    <div style="display:flex;align-items:center;gap:26px;flex-wrap:wrap;padding:8px 0">
+      <a data-nav-link="" href="#about" style="color:#5A6875;text-decoration:none;font-size:13.5px;font-weight:500"><span data-ru>О себе</span><span data-en>About</span></a>
+      <a data-nav-link="" href="#roles" style="color:#5A6875;text-decoration:none;font-size:13.5px;font-weight:500"><span data-ru>Направления</span><span data-en>Focus</span></a>
+      <a data-nav-link="" href="#skills" style="color:#5A6875;text-decoration:none;font-size:13.5px;font-weight:500"><span data-ru>Навыки</span><span data-en>Skills</span></a>
+      <a data-nav-link="" href="#experience" style="color:#5A6875;text-decoration:none;font-size:13.5px;font-weight:500"><span data-ru>Опыт</span><span data-en>Experience</span></a>
+      <a data-nav-link="" href="#contact" style="color:#5A6875;text-decoration:none;font-size:13.5px;font-weight:500"><span data-ru>Контакты</span><span data-en>Contact</span></a>
+      <div style="display:flex;border:1px solid #E6EAF0;border-radius:8px;overflow:hidden">
+        <button id="ru-btn" class="langbtn active" onclick="setLang('ru')">RU</button><button id="en-btn" class="langbtn" onclick="setLang('en')">EN</button>
       </div>
     </div>
   </div>
 </nav>
 
-<header class="hero">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <div class="eyebrow">IT Support · System Administration</div>
-        <h1><span data-ru>Хоссам Эид</span><span data-en>Hossam Eid</span></h1>
-        <p class="hero-sub" data-ru>Инженер техподдержки и системный администратор — <span class="grad">от ремонта и сетей до серверов и видеонаблюдения.</span></p>
-        <p class="hero-sub" data-en>IT support engineer & system administrator — <span class="grad">from repairs and networks to servers and video surveillance.</span></p>
-        <div class="hero-tags">
-          <span class="htag">Windows Server</span><span class="htag">Active Directory</span><span class="htag">TCP/IP</span><span class="htag">Networks</span><span class="htag">CCTV</span><span class="htag">Python</span>
-        </div>
-        <div class="hero-cta">
-          <a href="#services" class="btn btn-primary"><span data-ru>Что я умею</span><span data-en>What I do</span> →</a>
-          <a href="CV_Hossam_Eid_IT.pdf" download class="btn btn-ghost">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-            <span data-ru>Скачать CV</span><span data-en>Download CV</span>
-          </a>
-        </div>
+<header id="top" style="max-width:1080px;margin:0 auto;padding:clamp(44px,6vw,76px) clamp(16px,4vw,28px) 8px">
+  <div style="display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,56px);align-items:center;justify-content:space-between">
+    <div style="flex:1 1 420px;min-width:0">
+      <div style="display:flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#1A56A8;margin-bottom:18px">
+        <span style="width:26px;height:1px;background:#1A56A8;display:block"></span>
+        <span data-ru>Техподдержка · Системное администрирование</span><span data-en>IT Support · System Administration</span>
       </div>
-      <div class="portrait">
-        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAHMAcwDASIAAhEBAxEB/8QAHQAAAAcBAQEAAAAAAAAAAAAAAQIDBAUGBwAICf/EAEcQAAEDAwIEBAMECAQEBgEFAAEAAgMEBREhMQYSQVEHE2FxFCIyFTSBkQgjM0JSobHBFiRiciVD0eEXNTZTgvAnVGOSovH/xAAbAQACAwEBAQAAAAAAAAAAAAAAAQIDBAUGB//EADERAAICAQQCAgICAAQGAwAAAAABAhEDBBIhMRNBBSIUUTJhIzNxgRVCUpGhwbHR4f/aAAwDAQACEQMRAD8A396Rk2SzkjJ6K0rI+p+lRj/qUpU/ScqLf9eyhIkgucoDsh6riNCokiErpXRzaJs2tkwnFyx5iZMDSN1F9jFzWyIPjJUnyga5Qho7oEG+MlXfGyovIO5RS3XqgBT42XHqu+Nl7JLl02KDGuxTAW+OlQ/HS9UhygdD+SDHTB/JIBx8dL/9K74yVIY9HIRnBAaUALfGzLvjZklrjVrkIH+koAV+MmXfFzZSQI6schxn90oAU+Lm6FcKuY9Unj0cEIbpsUUMU+Mm6HCAVkxOMonL6FCGehQIMaubuuFXKRuuEY6tKHk7AoA74mbO6D4mfoUPlj+EoQwbcpRQACpnPVG+ImH7y4MH8JQ8n+koAL8RP/Eh8+Y9UPJr9JXchz9BRQAefN3QGeb+JH8s/wABQiI/wFKgExLKf3lxklP76U8p2/IUbynfwIpkhHzZR+8V3nS/xJbyX5+hd5Ls/QkIRM0n8RXebJ/EUt5LujUXyXY+gIoBPzX9XFCyZxlA5j+aF0bg0/Kkow7zweVFAWWlOacJZIUmfIGUupoR3VP7f9eij/ZSFv8A2gQwLDD9KdMTWH6U5ZshALAowRQjBMAyArvRcgDjgoEKBAALlx9FyAIJ26RkS70hIrWVjCp+kqLef1ilKjPKVFv/AGihIlEL1XHZBrhCokit3qsZTP8AmwoiO9wAdErxbEXnQqntpDk6lQkgTLiL5BjUBGF6p/T81UmUbsfUUoKI4PzOSphZavtyn7Bd9twE9FVhQnP1O/NHFAT1cmkxWWf7bp+zUH23T+irX2eehP5ofs843P5opjLGb5T+iKb5T/6cKvG3nuV32aM9fzToCw/btP6YXfbtPncKv/ZmR1/NcLaPX80toWWE36D0RTfoT1CgRbR64Rvswf8A0o2sLJz7dhx0QG/RDqFCC2t9Ub7NHqjawJn7ejzu1D/iCLG4UL9mtxsgNtajawJv/EER7IP8QR9wob7MGEP2Y3sjaFkz/iGPuEB4hZnHMCocW1vb+aMLa3slTCyU/wARN7hcOIR3Ci/sxudlwtjeoRtBMlRxCzqQjjiFmdwooWxvZG+zG9QEbQJX/ELO4/Jd/iNg6qKFsb2XfZbP4UbQJb/EcfcYXf4kjzq5RX2Yzsu+y2Z2RtCyXHEkWwd/JB/iSPuoj7Mb2XfZjOjf5pbR2S/+JY+648Sxg7qI+zGdlxtrOyNoWSp4lZtkop4ljGnMov7Nb/Ck325mMYRQIkZeJY8fWgpr8yWqawO3KhJKBudkehomivYQOqW0LNTt7/No2u7p2mdsHLb2hO1YuhAdVIW/9oo8qRt/1hAE/FsE7ZtumkP0p0zYbJoBYI3RFCMmAPTdd0XBcgDtUCHdB/RAALlyDJ7IFZBuKRfslnpF4yrCAxqPpKin/XlStRq0qKk/aKMiSC+i7VcuPuojKjxMMqrsGpzhWriUDBVWb9RCTBDiNqW5RjbVJxhLBMAA3UJQNA6Io90cfigQJA7Bdgdly7OqABABXYC7K7JQB2AhDcBdldogAQBnZGwMIgyjBABgMFdp2H5LtSO6PFDJNOyKJhe955WtHUoATwuxqnTqOpgqnQSwua5ruVwI2VzoOAquemlfXwujkjjErWscBzs6qEpqPLLIwcnwUmOlllgkljjLmxjLiOiVgpHOayeRjjBzYcW7rWrTwRT0xheAJKWQcxEm4a46e+VYIuCrPa6uoEtG6Zoi89sY1Axpj3VXniWrTP2YPV0ElNNyEAtI5mFpzkFFZRukonyta4lpG3Zbm2k4VFFFEy3x00Uw+SWRvzAjZue6cs4atdIedlshELv1h5RrzY6k++yr/Kj0T/FfZg8luqYqYTOgkLCM8wboEjFBJM9rGMLnOOAMbr0gKThy3U9JRxxQOfVuDXR5DgP++UlPwxYaurbcKemgZPFIC0xgHQbgN7KX5MaF+O30YHU2SspvL5oyec8rcd+yZTQSQTGKZhY4aFp3C9ES8H2ypnnrvgudr2YbzH6XdXNCp/EXhtDLUz1MNwxI4gBr9s4xglTjng/ZGWna6MkGF2nQBT9ZwjdqWd8QpvNa0gOlb9IJ6KKdQzNpXzkYax3Kc75VvBRtY2xohAHYLvRdj80CAxkrgB1RiNUX+SBnYGEBCHGiDJQABCRlAA6Jf8ElMEgGEoGUNGP82z3XS7o1H97afVAjQbfpRNTnPomtv+5BOk0MDKkbf9QUcMqRt/1IAsEOcJ03ZNYtAnTNk0AsNsowRQhTAN7LshAEPVAHIFxXIALquI13QlcgCCdukJEu86JB5VpWMqgaHRRUn7QqVn1aVFSaSKuQ4hcoD7rtyh6pEip8TDDSVVmfUVauJvoVUb9STAdx6hLJvFsl86IQgwCOBkJMEdUcEYTANuu9gg/EBCgDkK7RcAEAdhCVw7DdKxU8s7ZDEwuEbed57DugAmD2RxFIN2n8lI2qGUzsZE2N4l+oP0Dde60O1WW3GRorqCIl7uTyyfkBxvzDVZc2pWN0zXh0jyq7KDRWOaqgdPlzWMGXczcf/wCq3s4ClitdJc6SWTneBJ5bMczXBWaS0WiqpLjaadk8ZfTc0TmS8zmFuTp6HGFWqjxNezhulqbeGSz0XJ5z3jly52nK4fvYxnRUS1Mn0XrTwj/ZNR0D7Tfga2j86SenD5C9mQTvn3VkrpLRSwUU08khqJISyONjstLsZBPbdZze/HCnt0VEJreKrysgzjB+YfVofcKu13iVT3LigXWVpo6KCQSgTEAAv2B9OYA+ipcqdstXKpGgWriWQwNj+1BTSR81M6KoaMOwQW8rtgdTopC3cbgcTUsslW0RCd0cnmO+kNacknvkjHsvNfF3iFHJbrvmvgqJ56oFscA5uTlOTK13YkbKqVHiJVzmCgrrvH9mVErHF7o8Enc7a4yoy/0Jxjv4PZNfNRUlXdpqWsjq7fBGalpyHNinI0B9HaarPrl4sTzWznn5x8XCHPaflZzN0cB/qBxssI4p8Qw60QVdDcC1jpHQyUtMCxhY3HK7Odc66HZUyo47raizx0cc7niBz5oec5wHYyD6dUW3TH40uGzbG8WU1TfXx2i51Tcx+YRPLymOUDPN6tTyi8T71QyyTw3UMbJGxkr3tzj0aF56i4rijoopJP1tQC4tk0bv6dQkILzcbtXGeeoLzK5zi4HRKSdMnGMXI9cWXxYlp6vzDcS6KGHLvMlGAR6f2Wj0nG9gudDSVVZUt53SNkLDgB2TvjtleCIOJauKka6JjGkuIdrrjplXCz8TzuNFFNI8VGSxweSMNJzkKupx5J7It/U91PYQ6eqhjjkjeA57Mc2Ma5BUPX8FWK/NfHFzU0kjuYOZoCcZ0HvusZg8S6iKwsp21M0bMEN8p+C7A+lXDg/xMfVRR0FTKaeRzA8OLfoOcYB7YU8epkuUVZNPfDI3iXgirtB82njklh5xGMN643VVmp5YJjFK0teN29lu8fF9mumaKaNvlj5T5h5efHUZ6qGv/AlPXQtuVikii89pxEDnXHzHJXQw6qOTvs52XTSh0Y4UGDlL1MD6erkikGC0keiRGOhC0GYDCA6dUY4xuiOI7hDA4HRJSbHulMjcFJSO03CVgM5AEalH+aZ7oshAO6PSkGpYc9UMC/2/7kE6/BNLd9yanX9FJdAd12UjbvqCjuqkbd9QTYE/FsnTE1i2TpmwQgFQdEYIrUYJgDhCgXIA5BsUKBAHboEJQbIAg3bJCT8Eu/KQk2VpWMp9ioqX9opWcfKQouXR5UJDiJkLvxQ5QeqiTKnxSSGZCprZH82NVduJgDGcqoNa0OSZFdgtfJ0ylRJJ6o8YbhLhrQNAhANueT1Rg+XHVOA0dglGtGNkUAz55Uo18h6JzyN7IQBjTCKCxrzyeq7nk9U65W9kOB0CBWNOeU4wCp6w8O3a9VTG0MM3kyPEZkIw3P8AdR8URkmEbG5cTgBPrhxZW8MU0FrY+aH5vnizyFzzgHUdFTmybEacGLezS4KWwcPWESXYxT1lE0xENdnXOW6D1VV4l48+BhqJKMUU0rm48tmgAzpg91iFw47jbS3F7Kl0c8sgZHG5xcTg/Nn36FVW/cTyXK1wmoc2lEId5fkgnDd9fxXMbcpcnVjHbE1Oi8WxFxA81832fFJGIDM1+TEM/wBOixW5eJFe6eZtHUPiaakvY5pwHMaTg4VMvnEHnVjGAERuZgvySSVW5DIBzMyStWPT2rZlnmSdRNLvfiHX3q0RRudFE9rT+uDiCe+e6gJeMK+opY2zVj5CGgEFx2Cp88jvKDcnHUHokGPkcH8oJHKRoro4F0VSzNdFlF3ko6kSyNOXDnYCdC0o9RxNS1Hw4mpAHRHYO0Kp5c/k5i45BR2PBw57ObHQ6ZUngT5EtQ0Wqk4iMdU+KWLzaTnLhHzbZ9U8vU9Lb7vQ1VFG9tFPG1xhldnX94afunoqWJAAQOowRlGNZLJTMhkPNyfST0HZPxqxPLJrsm6u6Ry1PxEXMwhxxH+61vQBWq0llXwzK0tezDTLG5g+p2MYz2Wex8h0e7TfCs9FcHNtMlKKshsLP1cedDk5OFGeNeiWPI32S9VVU1NbaJsVOWuyQ93NnnI1Vh4drJ6riCO43MsLA4O5ZJA3nHQfyWffaTHxRMkyfLBOM908tt1MtY2MSckRI5gdQANVnyYrRphmp8m418uKPzDWU1NIcvAbLzDJORygdANEeycY3FtX5T3R1bQOZzti3G2D3VVoaukrAyht8lGySoIY5z/mkI7Z6LReG+F7PWW6O3CUiqMwZl7Qwb/Nr1XPcNv8joRlu5Q5qeI7sYBM2kDAx7TBIXEuLsZPNrr/AN1onA3ivJaXUdn4naS6QB0T2vyBzdHdvZZjfmWyzXiA2S4OqvgBmRsgwJDnHKO4HdZvdLjVT1r5aSCR83O+WRzT8rRnJ9sJbHxtE6knuPbd44Qo+LuGxd7IWxVUruYRjHLLv+XVZFdLXcbRcZKKshdHJHoRhSHgv4iUwtrKSWplJgiyxjsk57DsFuFZVWXiG2yQVNPBJJKz9oB8zT0yV0dPqk1tyHKz6Wm3E84nzdjlEIlz1VhvVsNuuksLA8xg/K9zcZUY4DC3MwDHEnYpN4k6ZUjy90nI0eiVAREnmdco1H5nxjAc7pzK3VGpRirZ7oaAv1t+4tTs7ptb9aJqc9NFJdAB+Kk7d9QUb1UjbvrBwmBPwpyxNotQnLPdCAVCOiNR0wOQjZcu03QByD0Q+6BAgEBxndDuECBkI5ISbpd6QerSoZz/AElRUh/WKVn2KipfrKhIkhPGm67c9EP4aoFEkVniUDyj7KngjOFcOJv2R66KnADKTF7HMWMJcZzjGmEhGlxshACNClWjskRvqdEq0piQbYLly5Azsrhqu0XAZO+ECLBw46ljrXVEzWlsTeY8/fpj8VnXiDc6iTiitmqX8szzznIGHtONB2VurqhlBwxPPRSSPqH55ouUaNaM5z+a8u8a8VV81f5rZpI5OdzuYOzkHouZlhKc+DraaUccbZPXG/0kNwnikpoZaOWJsbmzftI3j99pHuq1xNfqGSWKnt/M2JkfI4h/MT3KptRcaqraHvcNNAiCUFnKQVojg6bK55+0he6/DTVznUTpHU7T8jpNHH1ISD6jy49QDndHjimc7SIkHbRStJwncK8c8VNIR10Wi1FGfbKb4K7LIHtDm5ydwkS2QDLc49FpFD4ZV1XFzuhkYfVuE9d4WVLIuZshz/CWqt54L2XLS5JejKwx72/SVwhk5i0NK0gcAVULzzsIGxy1COAKkzAxglp6kKP5Ef2S/CyL0Zs6F4IABQineTqCCFpz+A6yIhssHXtui1PAU0UIlaN92o/IiP8AEmvRmrInknLSnLWOaw4J1CvLOCagVRjcw67FPXcDSGJg8s5B7IeeJFaaX6M4LXxsf/EQghkdFFysO51KvdbwfU+W0+UQ5oIOii3cMTxNcJWlhAy3I3R5IsPDNeiHtN8uNmubK2iqSyVpwDuta4Q8Qq6tr4qWS9UkDGtMr3SDlJPVod3WM19vlp5iA12DrlFt9U+3VInDWlwBGHDP8lDLhjkV+x480sbr0bpU3Slt1VWSVNwbUSSRkMLmnl11AGVFOvrJaJtJLS80cvKHMgGCcHOhVJpeNZoJA7yaepILSPiYg7GOgHZSNFeZ66sFdUyhuTyhrBytaegaAs8sL9mmGZM3fgqS3WutE9vkmbSyfSC4FzTjGDnrutysHFTvKgiYwGIEasGoA7lYXwhUWetuVtZWQtip44xG2PIaJHDcuxqTk7rSaS9cMUkNTSSMbSNLXFsfmOPMc45QFhk9uQ1qKljNY4w4N/xFZ4rtbKpvnRReZJAf3ubXDfVYxLG6GV0UjS1zSWkHoVpnAN8ebVCKmqc8RnkDcnRm+vsFWeP6KlpeL5J6N4dBVNE7R1Ge/rpldfT5t62y7OLqMWz7IrGNElIBhKbJOQq8zDSRdTa1LfddITlDS/eW+6YF9t33JqdlNbd9zCdFSQAdVJW76lGgKSt31BDAn4tk4Ym8ScMQAs1HCINkfomBy5cuQBy4rlyAAKIjlF/BBFkK5IP9Eu7Q6pB6tIDSfOCombR6lphoVEz/ALTChIkuxMFd1wg6rt1EkVziUfqTqqaPq3wrlxMQKcn0VLbIwvPVJiXY6j21S4TZkjRjVK+a0DdACo/mlANEh5zB1RxKzGpRYhbouSfnMB7ofOjRYBydFw1cBsiiRpOAlWNBcM55eqGyS7IHxDvRs/CphM2GhmWlg1LjuCe2F5bvdZHWVXIIsAba9VsfjrfKL7Wp7PR1Mj/IiDZebGATrphYPLIXSEMyTndZcUW+WbpypJIM5oYwAR59QntttFXXSNZTxOOTvhPuH+Hble5m/D07nsaRzHHTuvQHBHA1PRSRCaNpLWk/MOuEZtQoKkXabSPI9z6KfwT4aS1YjfXQHDh1H9Fs9q4CpKGJrDE0sHXCnbLSxU8OOQddlNxjni8wvDW9t8LlTzuT5OziwRgqSINtkgZlojbgeia1VqpWjlbE0DupOrrWsk+R3yndMJKpsmmcf3WSWfk1xw+yJms1M4asGN9Qm8llpPKyImg9wpSaXTAISBnxoThLzlnhbGRtdKGfs2nTYhNKi000wDPJHKOilvMa8ZGSiF7dADgBPzf2Hiv0QzLJTscGuiacDchL/ZVO1v7NvthP+dpOqJJL8waxuSUecFgS4Ieez08oLXQt75AULceGKeZhbygD2VwZkuIO5RvJDnZDdtFZDM7ITwIxS48DxTSu5o3YaNCqZeuCn0oL42ueNfpGi9KVlsEvKeQcygK6xMmjOgAH7uN1sx55L2YMulg10eXp7bNSnD4yPUhOKJwY5hL3BoOdOhWt8ScOxPicY4RockY6LJr3Ry26tlijyB19lvx5PIjk58Hidl24fvdNSXOKqmrpImRYdod/Qe62u18RWe5xOo4ZbfA6ckxuc4ucCcYGTuvJtJUiKoBmc/kzrjUq8cL1DariGl8ivcZHuAY5+nluJ3PsoZtOn9roji1DXB6no+Jbxb7iLZcIHtqImiJjw4MY8AfUT10Vyu0Edw4VhubIP1rHche12QR39lhvGlZWWm30NDNcaa6OY8sNTTyc5c3Gpz6ZWt+F8NffOBfsunnkqC6PnHxHyNYRrv7KjFuhJS9F2dRlFxIogtOoGfVJPGmEWolkhqZIXgBzHFp9wU2fUvXStnIBeNUam0qW+6ZvqH77I1NOTVNGOqLA0e360IwnRTO2HNA1O1KIHBSVu+sBRuqkrd9YTYE9FsnLE2i2TliEAs1HSYyjjZMAVy5cgDlxXLkCC50zhATrshOqA5zphAEK9IvSr0k/ZWFQzm2OVEzj5lLTbFRU+edRkTXYj01Q9VxXKJIrfEzeamPsqM2E8+6vvEgHwx16KjjR2g6pMS7FGReqWEGV0Wcpw3ZCAb/DnulW02NMpTOqUbsgLEfhvVCKYd0tqh2QA2LDHJnKdMPy6JKX6d0eLWNMEzzf4oU80vHda6UkkkAY7Y0VZs9k+KkD3jlYP6rQPEx1LNxzLHBnzGMa15O3N6JvwxT0cRaZx+rY8Ox/ESqJyUUbMUd75Nq8PODKOi4GLhEOaTXnwrDQUQopXuAJwdzqpPhmdsnCrGNaGtAADR0CM4DzHEDTK4mebbs9BplxR0UnJD8o3SUle5sZYMgYScznMcTGE0mw1uvXoSsUmzowghCpqQ6TLjlNjUaEIxhc85c3YJMwP5gG6Z9FQ02alSCiRx3zqhDdyd0o2lkxnKUbTvxnZNQYnNDUFwzh34IGk4OxKePpWgc79c9Ei+lIAIClsEpjcvOUHNh+clC6F5doiuilBz2S2saa7D845uyUjmw8AaBN34LUDcnXGEuUxSpokpHRvc3y84xqmrmN8wg7IYieYtcMY2KOQC7I/FbMcjHkiVevtrZYJmkAnP8AQrH+PLA9lM6ubGRzEg/gvQbqdkjtRg5VT4ytNLNYpWubhwz7FdDTTpnO1ULieU5GfPgp7bqg0UweJHtHXl3wpK721tLcHsYNM5UPK1wLsBddU0efkmmavw1xNw9XUFUy5XFlA6Nn6lr2Z59NhjY6LY/APxPgdd5rRdJmOhjjDoW55Nc6+5Xj1sjmP+XRaf4R/FTcTxPA5ohI3zGZxzDPdZ82JbSzHkdnqW6UzI7tUfIWtMhc3m3IJyFHvhZ0ClbrPHUXF0kUj5GcrQHPGug2Uc/ZWx5SZml3wMpI242XUsbfiWadUeRDTD/Mt90yJfraP8k3CdlM7brRtTxTQwMaqRt31hRu6kbd9YQwLBEnLE2i2TliEAq3ujhJt2SgTAFcuXIEcgK7Oi5AwCSUQ5yjEd0BcgiQzki9KuKRerSFjWY6HIUTP9alZuuiip/rKjIcWJdUGuEIXE9FAmV/iT7sR1wqOD85V44j+7H2VH/fKCPscxg5ThqbxFOG7YygYZHaiaI7dUC/oOM91y4arkABICYzhBTnLsZwjbtIwkWHEuCgZh3ifSCHxElLSB5sbX4HRJWZxjpISGAu/dJ91P8Ai9BGOJ6GpbCGCSPBPUkeqY2mJklvjLQCeXAwsWpZ0tIje+DZIzwtGC/mcQOZSb/L111UFwXRT0nDULJ3EvcOY+injHzSaAFcWbt0d7GqQzlfg903dA+V3MAT7qwQWYzcr36A9EeehZCeXTI1R4Gy1Z4xIH4Yhq4wRsAc4ZPQJeqmjhdzHAA7lRzrjTyy8rZG57Z1VUsTRdHMpDwRsOgAHVBM39SRG4NdjQ74STKmMRnUH8dUDpOZvQDOyXQ1z0JwGTk5ZHF7gNT3ThsbZc9AN0ixwjdzA6py17HU+GkBw+oJLssa4Gjo2NOQ0YRHCPl+ldLUM1aSMpm+pYCQJP5qzl9EOF2C+Jjn6AIppwXZYSEQ1bAcuIx3R46uFxIbK381YoX2iuWVLphHsLHjVcHfP8uU45GS5w4OyudAWv64Ct8DRT5lLgTjODqqxxbLzUsjBvynQ9VZnENfr1Vd4qt8lTbzLACXtGcDsiD2yohki5I893mBz6pz3e3soSan5Y3fLqeqtdzp5W1r2SNwMk5KiKmnDacgZLiNF18czz+WHNlSmYBIMBb34L8OVNPzXCfl8t4Dmj8Oqw6SHNY1h0y4Bet+BbZDb+DqJkDy9ro2uLjvtsrpq6Mt0WfoiSahKJJ6CobSeyGm+8s90WRDTfeGe6GDL9bfuYTtNLb9yCdlSXQwMqRt31hRykLd9QTAsMOoTluE2h0CcNQAs1HCTaeiUCABXLlyYHINxshRTugTYBB3RUcoqBEK5IuSzt0i9WlY0m0BUVP9alZvpKiqj9ooyJISQFdtsu9FAmQXEf3Z3sqKP2h91eeJCRRkjfCz0zPbMRrukyN8klFqnAzjRRrJXnol2yyY1ygY8SjU2ik5jgpyExUGXDbGF3RcEAgR2SD9JcpcJGbR2UB7KB4rUfn0FBUBgJa/kLj0zsq/wtC919pKN4HLzt27ZV64+pfiuDHPyf1MjX6D1VL4Ygk/xvb2t2L869QsWrX1s6WhdumbpE57IWgDAwpWmqKejpZKutlZHFGOZznHYKMiyXjmOBlZh4r8UzsItFE8thYMyFv77s7fguPgxuc+Tv6jIoQHXFv6QEtDUSQ2WFkcbTytleMl3r6LOajx64je2RwqQZCTqWqh3CjuFwncRoCU2/wbXvhMkruQeoOq66jhivscV+eb+pP3Txh4ouDPL+NMQHVgxlR1J4g8SxVTag3OV5Bz8yg6nh1tO0u+NjONwThN4KRrZg0zRkerk28LXAowzp8mxWHxSr5HOFUObnxqOhC02y8Qi6OMoJDQBgH1Xn60Wx3Ox7XscM/uHK2LheJkMI5SQTpgri6vxr+J3dGsrX3L2avrnVJ/GSNJe06j+abiCV0Ydk4RXMcBlyyVxZvTfRV+JuIK2nkfFF8hwXh3YLLb3x7coJ3RQzP5u61LiSgbVAkkD5ce6ya/8MRs8ybzmFzjoScYW7SZcXUjnazFmfMCIn8RuIWsDTcHkfwpAeId9Mjf80RjqDgqKl4f8yfBrIBj/XnKdRcHVMo/UyRyezl11PCjiPFqX+yZj8SOJjgsrnsxsWkrQeC/FevZUtg4ge6ameQPMc3Vvqsnl4TutGOYDmHTlGUMYuFM0c7XYG+Rspf4clUSC8uN3I9Zulgq4GVVLK2WJw5g5hzok3yDkc1wByMLI/C/iGqp6x1JPM90DwByO2HYhao92c8vVcjVQ2SO7pcnkhyZBx9aBR3SV8bcRv8AmB7HOypYhdUMDQMnQZK1bxEi57Sx2PmBys1o4pXVLCG4a0rfpW5QTOVrIqORpEFDbXVvF1JQtYcyShhDR6r1zQU0dDaqekjGGxxhuPwWBcA22Oo8XoHYOImmTbRehToFuXJysndAEgNyThIvlZjf8knM8ufytKQfBIdcpsrOkljx9QQ00rDUt16ppJA/+JDSwvFUw56pMDSrYc0LTlPMJjah/kGp8dlYuhheuVIW/wCsKPUhb/rSAsERTlp9E2hxyhOGoAXb3RxklJtOiOCcaJgHXIAdEOEwO/FASu3RSgR2T3QFDui5QIhXbpJ+yVdukX+6tK2NZscpUVUfWpWU7qKqPrPuoyGuxFdnC7QLs9VAsIPiEZpD7Kh8jfNOiv1/+6H2VCz+uKCPsXja3sEvyjlSTEuNtEkMRHyS6J2w5GU2lAByloHczUxC/RcgXDOEAciygGNG/Jc/6CgCKvkBq+FK6nAyXREj8NVSeGYSOKLLOXY5iNPwWvWThO/8Q0k8lrtNRVQMafMlbgMbprqeqy+ywPp+NqCjlj5X09U6MtO/VZNX/CzoaD+Zp1xmkgt8skEZe5rdB3Kx+8WGqul0dVVBMbOx1WzlhkheD2Wf8SQ1cUEhjif1xgbrgrLKP8T03hjN/Yz+9XezcOUAieGSTEYaABlU2nk4h4w82op5DS0LM4cz97GuAhvPBfEl+vLnNieyJx+t/ZTti4d4m4ZoXU9PPFLG455XjZbsMIRSlN2zLmWSbcMapGSS1VV574oqZv1HV+SVL8O2yW9SVcMjmMmgaHggfKR2Vhr+C66W4SVAk+HEjsuawZwUjT8PyWmKVkFbI0y/W4blbJZsNUjDj0epUrZG00sttqyaeQt5ThzM7+y2PgetmrYopX7ErPbXwfBXVrBioll750C2fhawNoTDA1vzHHyhcjW7H12d3Rb48SNJoKBslCH5xpthRV0gjia9w10wVcqGkDLaOgxhV670zXU0jh+SqjBbS1T+xkXGF3NutzpcEnoB1WL1ktbeblyT1BdI86R83ys91ufE1i+1rRNTnIfg4PVY9PwyKGo+SqmbIDrnoVbpIwim/ZTq5ZJcRKhfqeay3kUI5ZncoeSNBr0CVtVbcBXQwwNljfK4Nbyu0JOysV04cr7zPDUCYGaMBgeW7j1Uhw7YLlaLzHWVVEKx0XzRNGg5u5XX8mFx5OG8GpU+ExzT3+42iu+BulM4zY+mQakeh6q2WlvDfEIc90GH7OadMFVjjC0cT8UyRzmkhphEMsDTg+uqbcMW+92m4N+KhJcNC5vX3XPz4klvxOmdHTublszRNAHDsduuAqLaGxsyMgBXWin86maXEk9S5RtrLpqZjnxkEjqphsTWgBowsyySmvuXyxRxv6lV49gcbXDIBkBxaR3yqTbqYeRK3k1aOq0TjKMycPNPUSBUmj/UQzyMY55IwAOpXTwf5Zx9SnLKTXhRaZX8RXG7ys/VxAQsONzuVq0zuVhPVRvhdZaUWamt9ZU/BmZxlmleMhrnH+ys3FvDtRw7eRSPqIqmF7Q+KoiOWvatkMsG9qfJy82nyQ+0o8EFG0udkpZ4Qxt5WhA/2VxnsayBBT/eGj1QyoIM+e33SCi/2v7mE8KZWv7mBtonp3U0MBSFv/aBR/VSFv8A2gQBYIhsnLU3h2TlqEAcDRHGyKB3COEACOyHou6LkxALjkoThFJQFABAuQEoEQzt0i/0Srki/ZWlY2m2Kiqj61Ky7FRVQfnSl0SQiOyBCgKrJsh7+P8AJH2VBcSJSFf799zPss/cf1p7IIjiLZOWbJrHsE6bsgAHjLUWF2H4Sigr9d47NAZpHBoGuqTGuWWMFCstd4rW4HAlaUmfFWhx+0H5qHkHsZq2i44wsn/8V6If80ID4sUWn6z+aTyDUGeoqXiert3Adut1tmMdG+DEwYMF0mTzZ/ks8v1goGcT0N+t45XGYecPUg6o/A3EDeIvChlcxwcxtbJE38hn+qdV0EkDY26+W5wcPRePXyElrcmnZ9DXxcH8di1UVT9j+jj81uNx1wlamzQSQnDWl5G56BI25xazIOMqbb5b25dqO3dbcbOfK7M2ufD03M90DHHB0OwVSuFHeIpMMbFjpot4kpo5xgRAgaKv1tkpJXHmAJB6Kc4potxTpmDVNrvtS8sJYzPYJ1bvDyeeYTVsp5d8kLXnWekhLiWhNaltPE35n6Dpsqt6gjRTkVmls1HbKYQ0kQ5s5J6uVrslA6B7aiQfORoOyQozDI0vYwNbnc6qboOaaoa1g2Kg1u5IuW3hFro4CbX8w1dr7Ks3iJzGuwcgbhW4h8FuD3jlONlV6p7ZpHtdjJWmMOKMqlzZQK6Nwe7yxnuq7deGqO5w84AZL/FjZXa8QNpZA/GhUT5sT9m6qtxcOS+L38GcOsdfapv2fO3oVKUdTKGAyU+3Uaq8eRHKwhzA7PcJrJZIi7mjHLnslUZ8licocFfcTUNDAx2u+if0Fmjc4O5APcaqYpLU2J+CC4d1MwUUTW4DR79lfjjt4M+S27GUVubDE3lA06I08fI3IOFJyjkjx9RTCqAEZPpspSr0Z1afJWeKWufw+eU5IdnCU4ZsdNR2iKqqog6Z458H93snFfEyeiEDz9TxqrBQ07JJ4mlpcwYzj0VeXNKMFGJPBp4zyuTJCzULmUL6mVmAdh2CmrsWy8IW4uyXNmeGk9sDRA9zY7a8aD2SNWXy8I0sgALGTOb+JC4PxmXJL5apv9npfncEF8I5QX6IVEfoUcBFevfnydjOX3XQHE7V0nqgg/bt90AX+1fcgU9KY2o5ownx2TXQwE/txy8KPUhb/rCbAsMOycsTaHYJy1ACzfZHGqI1GGEAHQd13Tsu3TEBjRFPsj47oDvugAhBQIxGqDCBWQhST0q5JP7K5lY0m2KiqjR34qWm6qJqvqO6jLoaEAfRcEA22QqssIm/fcifRZ+5zRLqVoF9BdQuA7LN5I3eeUmR9j5j243ThsjcbpjHG7G6XEDjsUIHwODI3P1LPfFKQHh+Xldryq9GB+TqqJ4k0zjYHkn90phE82ulkEhy47owqH4+ooalmHnA6pANOFnas3JpcC/nPI3OUIkkJHzFJsBLsYThsJ7KD4LIpM9YeBhMf6PtO50nN5lzmdjsByhaddHU7uGmvlB58gtx7rFvAmskf4W1luklYfIrDNG0OBIaQM5G41C2eWOGqtT2zE8rKbnAH8WNF4qeCcPkpZD6XHJjn8NjSfX/AKG1DqwO1wFJxT4Ja7QKFoZCaJrg7dKuqxGC4kLqXTPPQjuJqWuayMuD8NxnsoSquW+MZ9FG1tyLmuLScdlDzVp5CS4+oVWXOzbi067Y7q7m6PJdJn3KrNXc5KmctDiWjc53Te8XEuHkx7lJUFNNPGA0akrPG5O2aHtijWuH7XRnhqBznjznty4nopGjqbZbHnQPcOp7rPjeprNamfEl4ZG3BcBnRU+4+LFvbdIoIqareHOw6Tk5QB3wVsudJKJhlGDbbl2bJW3+WedzeY8mdAmYrIyS6Q4VagucFTSxzxSNcxzQ4O9FEcScYUdppQPmllO0bNz6lUwzz3Ui6eCCiW24Ppq5nlHGpwou62iOktTp4n5LN/ZU+0eItlqABUtnppCcZe3LfzCs9TeqastxjppBK1+Nuy0RzSf1nEp8SX2gxlQ1xB8uTfCmGTtc3UgKq1kzWPa5nykaJ5R1ona0DU+qxuTxy46Nm1TRY2St011TkOa4gg7dlDRTFv1bJy2pHLg4WvHnsy5MI+Moy4OTWoIc122o6JCSbTnDtkl5xezJ6q3dbMU4EfWE5jY0fMX6YUvw1cqp88jXsBhDtMhM6RrX8QUjHAEc2dVaoKSlo45qlvK1rjzcvZZfkJOEIzR0fh4QzSnjkuR7USsda3uA1zumbagngp5PMS2oHKcabJhWV5NqJj/efygd09PPTcOU1tdjDnfEP75IwFl+N005/IeX1R1PntRjwfBvE3zJ0v8AZkR8U/OyK6qee6eeUzOjQiPiZj6V7ej5IRsk7yghmf57fdOpI2DogiY3zm6dUUDL5ZnE0Qz2UkdlHWnAoxhSBUkAHRP7f+0CYdU/t/1hNjLFDsE5am0OyctQAqN0oEmEcbJgGXarhhd+KBHEoOqHKKUCYB32RcoTuu09UC7IUhIv3SzjqkXq9kENZdsqIqtXFS8p3UTVH5yoSfA0xsEJQIVWWEXe/uR9ln0mkx91oV6+5H2Wey488+6CL7FYynLOybRfTunLD7pBYbqqT4it5uH5Br9JV2G6pviEM2CT2THHs8z1UYErvdIAAdlIVcTnPcRtlR4aQMFZToUHp2ZlUm2EBoUYxwjenYq243UZpvonBpcM0nwevdPZPEKOKqz5Fcw07iDgNcfpJ9Mr03XSGnrI6dx5YqiLy89jjReIaevdBUMlY/le0hzT2IXuzg1tt4x8M7LeKt8bqmSAHfADhoT+YXK1eD7qR6H4vWJY5YpdFfoJiy0RakkaHPomVTWtcSOY5KVaPJpKmAP5hHPIwHvqoGolcKoN7rFn4Zo0z4scyTZyGu26qHr68RsdqCeyeVDuSMnBAxuqtUVLXPllkPMyPp3WRRcnSOj5FCNscwRmaUzy7E5z2Vmt8tNEBy4cRrhUiG4/E00kLuZuThuFYLTHK5vlFuGBo1z1XQx4FFXI5mXVSm/qP73VOrKV7GEDYgd1ntwtcYkdK+PmfsSr1PRknLS1oHcqNuFDFUA+ZKAMa47q95opUiGLTZJO6KvQ3G5xUPk0tcWMacBjgDhQNwjq6ivkfNNJI86ueVaRw/PlzaSoiwTnDjuupuHaltVmrqomM2w06lVxlCLs0TwZpLa0QVrpJYGh/llwAxqrlari2BnLLGQ8DUY2CM2zcoa2OZmh+n/ul2WyVz3GYA5G4WmM4SXJjniy42Kyuiqmktcm1PI6krcPeWsOuQMplM50Je1p5WN6o9NWRVcnkvzzZwCVi1Gm9xNWl1dPbItlLP50IOiVJOQT0CgqGcx1JgcdQpgHmHdYMbp0zfk5VoGSfGQdeiXh1jz/ACTEjMmDof6J7F+raS45W2HaOfk6YNuLTxTE44w0Ee2AhvdzkaPKY5xDjsE0tT+fiPBJ5XNdzH0VxpLXbKeXV/nxu1cJNSrdVjjNqMi74jV/jKWTbbZEQup6a20VTXE+RFmR46u7BP21JrGmoILQ85Dc55R0CpHiDe2t4gtdlgIax5MrgDqADgK32/8A8tiJ7Lp6DAsatds8587rZ58ig+l/7HKI/ZHRJF0Tg+hrJ2QRH9a33Rn6osX7QA90MC9WjWkGikTso60Y+ECkSmgAJ6p9bz84TA7YT+3/ALQJsZY4dgnLeybQ7Jy3ohAKjZHaiDfZHACYBtN12i7GmSu3QIA7bIPxQoDugQXqgQoEAQx3SL0qdEi/dX2VIbS7HKiar6t1Ky7EqKqvqKrl0SXY1zqh6ZRQEbooFhHXjWgd3ws9m+8O91od3+4u9lnc4/zDvdDE+xWLQJwE2jOm6cMSEKBVDj8A2CQn+FW7p6qo8f68PSf7SmOPZgcVM2ancSNeYqAkZyzvb2Ks1E4CneD/ABFV6f7y8jusCb3NHSS6GcjTnRMpZXNdgFSLtzlR07cyq+LKcvCtCXxMmc5K9mfo8PuV08CoS4va6Gskigdn6mbn+a8ZvADcr2F+jjxvax4OstDHMbV0ErxJH1Icchyya9Lx20bPinKWak+S511ELfcauje8Pc1/OT6kaqsVX6u5RuLfl5lIXK5PrL3VSnIOWnJULUPllYXOJ5muDsD3XHmlJJo9DBuDcWOblG/4Z7mnoqZXRH4PyntPO48xx0V/kqI3QEuA1CqVxAbVcrmDbUhV447ZWTyT3woiJpaS2U7DM8c2Nl1v43t9ZXfBUdVGOXU5OFL0nDUN0rGvnaZABqHbKV/8ObNSVBrYqCHL8c7S3IPstMYxl/Jk8b21SGLr5a4m80s8b3HTLnZA/BBJdbRK3Sopz/8AIKYFBw/Ss8qay0js6HMYUfV2Tg2t+iyxROzqYyQm8cet3/g7GGKlykRkjqIS80c8Tev1LvLpqh4b8XG4A50cEjU8HWGRpEZnj7Brzoop/AdsMwc2tqsjX9odUvCv+oucV1RNSVVLRjlfUtz0xIM/km7r+xh5o525YfpLgdEizgbh8SslmE73AYw55IKcixWGmnd8HQRudgA5GVZHCn3IyZlSuhKK/wBqqWPjmfC2TOXNzqkp6QCB1RTOAafpwUnL4f0VbVCsfCYi3OGsOENDR1dof8JUOdLDk8hdqQoyg8f8XZyMijPtUx7SzFtVBIc5eMHKs0DiXjtjZVaLmluTWnIjaQRnop10/l4xq5Yp4/vaLYZf8OmO+b/ME7o80rjGXM17hRPnSOrSRIQwjb1TyIkAlxznTK1QhTtmLJkuNEjw61s3FL2yANDoPlHrlXKCk+DrWvm+eLGCs0oL7bKPjEQ1M7IpzGPL5zjOvRWy7ccWu1WOWqrKmP5G/LGHAueewClkleXbJf6FmGFYN8Xx7Mf4oqpJ/wBICqhecshLWR+jcZH9VtFu/wDLIs9l5ytd5kv3inPc5vqlfzY7ei9F297fs2P5ui7eI8nqpbpNjoYRHo3O3uEVz243V9mRjeQDCLEMyt910j266hBE9omGo3SHRe7R9zHspE7qOtH3QFSH9FJAFIUhbv2gTAlPrcfnCbAscOwTtqaw7DKctQhirT1RwUQI42TEwQV2dV2yAoEccoPdG6aopQAVAT6Ixwg/BAiFKRfulnJF26vZWmNZTlpUTVfUpaXUFRNX9RUH0SXY1G2MI2w0RRsjKsmR94+4OPos0qZ8VLhjqtMuwBt7vZZtVRM+JccdUB7OiqNE6bUY0wkYomcu2qcCNhGySAATnoqpx3LzWF+2xVuEbc6BVXjpjRYJMD90oBVZhNE0mKQ5x8xVdnOKt7dd8KbirY6dskZ35yVAyyCSpe7ucrFFPczoX0ARoVGVcnI7VSROThMKuEE5VsO+SGZcDESl4ITi3Xe52Wu+KtddNSS4wXRPLSR6oscLcpvUs5XK2k+GZoylF2j0L4PcU198tdxbdauWrqoXtcHPOflK0OWfzC5kfynYZXnPwgvotXG/wssnLHWRmLXbO4XoNszTGDp5gyce64+sw7J8I9FoM7yY/s7Yoax7SyIvOmn4oszW1Nc3Ax6BMZZ/1sZc3lAzkjXVSNExz5y8OA0wCeqwNHSj0Wm0xRxQjDQMfzU42eIt5HgZUBRyCOn5XfUNMlDJO8a9O6r3NGiMUyUqvgJGlr4WHA1JCrdXBaGPyfkcerSl5pDLGMPI/FVm6wTOiMjHuwNQBupLJu4bLVKeNfVkpI22udyx1AyND1RY4qFrmvdOzHbRUJ89TStkex55nZbyko9tmqqs8sjw0u3A6YV3jdXZGOvy3to0MR22ZwLXHA116pxDR0Ql52xgAhVyjbKyARh4dgcuTvhTkcpigBJ1xuoeSiUpZJr7MkJWxcuG4yQq/fadoo/MYNcpc1zn1WGkEBJXJ7ZLa5sj+Uu0AUoTcuGZZpRVlftzD5j5DjGM6o81TK6ZpGMfvJGON9IC2RwJPYpN788zm6n1UapkJStExSlsjS/B5h2906lkYxgDTqfzUdSzeXEwtboSM90hdrhHRW6WeRwDmMc4Hp6BX4/s6MmVpIx/jy5Oq+LZSxxHlDkGuoUZajJUte6aZ7yDu5xKZXCodWV81S/6pHFxRrbVCmDwTjJXUlH60jjSdlm4Shxxnyt7r0pQwyfZ8fsvN3Bcol4xbIOpXpy3n/hsR9FbiMebuhPyZOiK6GXdPsoj/wA1cUWiMkikzjKLDE/zm7nVPJUEP7ZvuhoReLOCKEZ7KRJ0Ufavug9lIdFJdDCndSFu1eFHlP7d9YTYyyQj5U5aU2h+kJy3CAFWo4JRRoEZqBA9EOy7og6piB9EU/ihQHICAAKBD1QIEQrikHJZxSLlaVjaXYqJq/qJUtLsVFVe5KixoaBDp0QDOEPTZQLBldPuLtOizmq0qXe60a6fcXadFnNXpVO90CfYaL6U4Ym0eyctQDD598qq8cDNgkB/hKtQCq3HH/p+T/agIs8zXD5ap+CRqUzYU/r2OfVSEDI5imLBjII1WZnQXoHOCmdY/VPCPmxsmVVHl6I9kcvQ3bJhJz/O3IRnxEDIyua3TBCtVdmQLbpZ6W4RVMJLZI3BzXDuF6Usd+jvdjgqmYjeWYkaNcOXnOMNDhorlwtf57NWhwJdTv0kjJ0Ky6qG9HQ0OTYzbongljHhoaAQca5Kkba6QhzJstyCWuCgYKymrIKeSAfLIA/UYACdsrxTuDSDodv7LjuLTO8p2i0UVVmNrs7HBJOVKte2cljSDnX2VMbVl0rXxYa1+PqO3cqWivHwZDZYvN524EgPXuq5QsthlonHUmdGn8E2qbUx0eJXFrfRMWXwRRjMoydSOw7osl8+Mf5TXgADJyiEUuS2eeT4RE3Dh6lfOZI2l2cb9E1pbRFS1JeObDTsn1RWvdKS1+CRp7Ji64ZjLgeU5xr1WlTVGZt32TAbHHkx4JIzg9UdpkmZyEYChnXEte1xGGDf1KWZeZGTNaI+YajTVUySbLllaVEoImUx5jghR1fKaqN3LIGgDAKaVFXJUOcWTHLtmnTHomUjzTtBncWRkbjuhdkJy4HjnwGIBrcHYtcm45WRuL+XGzcblNHSl7izmLnZwCd0DZXSNeM+x7JtWQUqHskro8cjvlGc5VI4/vpFE2gjl+aXV7ewVoo4q253GO30bOZzzgnGQ0Z1JVC8UaOG3+IVRb4M+XBFG3Pc8uSfzWvTQSfJh1MrRSycgpq97myJydAm7m80mi6ETnT6LnwC7HEUJPVeo7a7Nsi9l5b4GGOI4c7heoraf+GReylj7MufgdjbCI9GRH7bq4zpCEmEWHPmj3XSboYf2o90mMvNqz8GPZP0xtX3QeyfHZTQAap/bvrCYFP7d+0CGBY4fpCdNTWE6BOmoGLNRh6IjSjBAg/8lxwgz3XZ1TAH8UXruhKDpgoEAfRF1Rigz6oEyEdskXbpZyRcrSA1l6qLqzqVKS7FRVV9RSYLsa9EO6AIeirLBnch/kneyzms+9O10ytFuX3J3ss4rZGCrdk9UCfYaMZAKdN/JM4pY8D5k4bKzulYMWH8lWOOP/T0v+1WPzmd1WeNpmu4fkAPQoGlyefo4GzGXmB+sqDmYG1b2+qsdEQ0z8x05yq/VECtf7rEm9zOhFLgSx86LJRmR2co2OZwxulgXhuFYnQSju4G4t+ndd9mdk5L347IQ+TvhPcQ8MRoLeQ7KcRs8sgJTMhCBjXOeAVGTssxw2Pg9NcKcOU/EHg3YauKURVUVO5gkaNHYcfld3Varoqugqfhq2LyZWH5XO2cO4Kv3g82V/gxb2y40dK1mP4ebROeJ7JBdaJ0EzCezuoPouL5Kk4yO9suKaMolrXCYOc53y4OGjQp6y6aNiEjcOI3OdFG3mz3Gzztjjaaik5sgDQj0KiGVgkqG8ny8uvLJoQVd41JcFDm4umT8925Z6iUEbfTntsi0t6hjlbLLrztxjsqzX1FZHG+Q0zwxo5uZo0yoF94njjz5TyTqThSWnb6E9Sovk0ie4AkPbJnJDceiQmnjmpvObKC1mCBn11Wb/4hqA4/qnAbBOIbrLyPb5EznOJOACn+NJC/Li2XqW4yHlZoGOHMdfyT2iuED42t58ENOh/qs+jutwkwz4OTLvlGmpUlTz3GaYFtKY+RuAXKEsDS5LI6hPouhnhijf5krT1Zr/L3UfU1TqnDSXEAY/mo2OGV0bnTP5nuxscYSpkip2eXE88pGcdSq1GmTcrHQeYuaV0xLiPl9EEQqqisZSUfNJK88oa3qSiUFurrhIGxMJPTHQLSeEuF4ra11TNiSpccl/Ydh2Q5KHLE058IluEuHY7Fbw6QeZWSjMsnX/aPQLzt4qTNl8Xbzh/MGytb+TRovVcTS1owNV5H8QgX+LN9cf8A9U7+gV+ie6UpMo1v1jFIrkg+XKSa35jql5RhqaMeQ4hb0c2bpFt4JdjiiEZ6r1LbP/K4vZeU+C5McTwnsV6ktlQfsuL/AGqcOzJnJNEcEj8Q5EdUOxjCuM9HP37IYdJm+/RNZJ3BDBO7z2+6Gxmh2v7mE+x1UdaHE0LT6BSBKkgAJT+3ayBMDjKf276wmFFkhGgTpqaw7BOm+qEMVajjsiNRgNNExB+m65ANtV2UAcfdBkd0JKKgRx2RfxQlBlAEI5IuSzjokHFWlQ3l2KiqvcqUl2KiqrV2SkxoajOUboijdD/RVlgzuQzROGMaLNK+Auq3a41Wm3D7k72Wc1v3tw9UEWNYqb/VqnTafI3yix7YCcsSQ7EvhumVXOMqfFgk1zorUFXuMRnh+XP8KKFFuzz7SsLnz8p/f6qvVeW1sgJ2KsEEgjqKgE4+dV+tIdXyEHqsSX3Z0l6EWk8/oudVBhwSuGh3UdWNe6o5IxknoFalbojKW1WP/jmZ+pCK5gG6YCzXV7Q5tO859EcWG7namk/JWeNMq87H4rmEaJemc6SUYUK+graSUCoiez3C9Kfo3eAVx8RONLbXX6ndBw/HKJpw8YdUMbqWDsDoM9iovH6RZHNfLNW8NeHbpZfBXh+W4UslOK2J9VAJG8pdGXaHHYp5cIM82Qtv8YxTMvFtoqZjY209LyhjBhrBn5WgdMALIquMPB0GdtVwdZjjjytRPQaLI8mJSZRLlQRyxOL25x3Cptx4Zpp3OIYGEnIOFqFVS8wcxzcFRc9E1w5SzUDfPRVRm0uC9wTdMyCvsFwhn5X1D5Wv15DscJGOijijLZaVzn7ANZlam6DyssLQW50ykTQ07Xh/ljPUhSepaXJF6dN8GZxwUBlbG+jZzNOMlu5S5FujkcWtHODgYGThXert0EkzXCBpAOc4UfPZqF3O9sbWPd16KP5KfY/x6Kg6qpIDzsjaWA4GmuUQyzGQvMbyC0emit8XCtJKA4tIwDgNGNe6lKThyjYMmNr8NAIOyl54Loh4ZmfQUlbWRl0FO5jCeXON+6sFp4PPPHJWu5s9ArvDbGNY0MjaxrRgBo0TyCjDQAM56lReaT6JLEu2MbZbIKdnJFEG9/VWili8uPGBn0SVPAGMyWgnOU+hxv1VLdstSpCscbie5OgWLeNXgDx3wtx9X3NtMy60tYwVzJKPLnNYd8t3+U6ErcoW8z2tAOScYWjfpKGupf0fbT4gWarlo7nY5YZRPH1ikwyRru7dWkg9l3PiYRnKUGuWuDifKZJQ2y9HzUqYnRZa9pa4bg9EyiYC85XqO8cCWLxw8OqjjThCKnoeK6BuLnbIRhs5/wDcaOmV5jraeptlfNSVcL4Zo3Fr2PGC0joQtbg6uPRj8ilwyc4P+TimEYG69T2hjXWmElo2XlThJ5PEkD/VerLIc2eLT90Ix9mfOPfLZ/CER8bMfSEr3RXbK4zjSSNn8KLBGzzgeUbo8iLD+1BzolQF7tOBRABSGfVR9p+5j2T4qSGCeuU+tx/WBR6kLb+0TAssOyctTWHYJy1IYs1KDREbsjj/AOhNCB3CDGqEDKDYoEBquxp3RjtlFTABAhQIFZCOSD9tEs7ZIP2VhWN5PpwoqqPzKUl2OFF1W+iH0NDVDlBqgzpoqywb3D7k72Wc1/3x/utFrvuT/ZZ1X4+Md7oIMJFt2TlnRNIt07ZsgYppsq/xdg2CX2Vg2Vf4tH/AJfZA4nme5TGGtl5c/UVFB/O4uduVI3kf8Ql/3FRUepws37OgvQsCC5OLO2D/ABLAakAx51ym40KSjfy3NnLvnGVKCuVEMv8AE9L2G22Gtt0fLFG441A3T6ssNppmc7aVoDdScKh8FVMsNIC9+Boc5WhW74jiW4MoaZrvIJHM8bn/ALLqeHFjhukcryZcmTZER4a8L7fxfxHDWVNO34SF4e4OGBovVPgpebVWXS+01g8s2+2SR29k0eOV8mOZ5B7DQLzr4qcc0nh1wMOFbLNCLlUtPnSN3ijxqR6nYLdP0deGJ+D/AAEspqmclbdGm5zg7tMurQfZvKs2DH5JX6N8nsW32TPi08P4yLeYEtgYcjqsuqNznutR8UqOeaih4giBd8MC2cdTGev4LMXOZPGHsIII6LgfL4Hiy36Z6D4zIpYkv0MJGh8RGAc9SomoiLdHt/FS0uQSOgTR4Eg5SMjsuSmdPamQ9RDHJKMtB6hNZaYAc2NeymZaQBgLScD+SbmDnf6BEkNEHNT5IaT02CRFC52Mtx6EKblgHPo0ghC2maSC7I/FUtFq5GMdKCQGZx1Tj4Nr28jWkNO+NE+jZhvKBp0SogIGg679lKJBjdkAhi+b6QlYoxjLRgJw+Npbg4PXC4Rnl7K1uitR9gxaNzuE5jbrnGCko2HIAGiUe9sTS5xGiIqwk6Je3mFlSx8zgGNOTlbP41WyO6/ozX7hdsZklmsshZGBk8zWczdO+QvPfDs03FHiHRWWiy6mppG1FbINQGtOQ33JC9M1Vf8AGXpk8oBZzBvJ05dsL1nwelafma4PM/MZU2saPmR4JeLFz8O+N4q+FjZoziGogk2fGT/ZbN+kB4cW7i2zQ+JXC0McTamPzKiOMaE4z06qk+PPghJwb43Xyq4cki+z5ZXVsdGflMccg5iG9wDlaF+j5xhT8UcAXLw8usjXTNZzQAjdv/VaNTi8GXcv4v8A+H0YsUt8Un2ea+FYnQ8RQRuBB5tQRheqbEP+DRf7d1i3EvCD7B4m8sIxGZDyg9VtdjH/AAWH/aszhtkGSW5D9Ed+KP0/qiu2UiqxrIEWD9qPdGlRYf2oSGXq0j/KBSBUfaCTSAdVIbKSDgL0T+2/tRqmCf27SVNgWSLbROmprCdE6akMVajhEbsjhOxBwcjRARqFwHXZB+KYBkGi78UGM7IEAUCE+iDTugiyDckH7Jd+yQedFaQG0m26iqrPOpWQqJqvrSfQ/Y3QdEI2XKssG1dj4N2nRZzX6Vjx6rRq4f5N/sswuc7m1r/dBF9isRATph7KJhqX9k7bUPxt/JIfsf8ARQHFn/p6b/aVImoeoTimd7rDICeiYRPNt5z8fLnP1FRcY3wrY3hbiDiG6vgsdmrrhIXbU8Lnfz2Vysn6PnG813pqW+UzLY2T55GPeHSMb6gbH3VG1m+1wZRFDNPO2KCJ0j3HAa0ZJU9SeH9/fOKquiFBGPmBn0J/Bej3cO8JeG9pLLZQwvrwzD6uUczyfQ9Fll4vFTdri4ukIBJ/FWwglyV5JXwxS0QAsioKTndkhrnH97/stfprhQeH3A1RxFVBkL2t5Io+bJe/Gw7rPuEKRjqpssj2NazXLuqpHi3xsL9eGWyknkdRUYEbATo53U4/unO5umQjUFaGFldcPFDx0s1ur5HzPu1yijlBO0XOC4f/AMQV9SHxRRRthgYGQxtDI2DZrQMAfkF84f0V7Qa/9IKiucjMsoWOkaT0cRgf3X0dMjTGBnUhdHTRqNlEv7G9UyGpoZKSZgfFI0tc09Qei893+0VvBV/NHKXSWud5NNMdeT/QT3HRegJH4fuom/Wag4isk1suELXxyjGu7T0IPQqrWaWGpxuEv9v6Nek1LwT3Lr2Ym97ZI+YYITQ/tOyQvNBc+Cr59nXMufSvP+Xqv3Xt7HsfRKRTwzjnY4ELxOo088E3Ca5PV4c0ckd0eULcmYiTsmRjwSWqQGOXGjgknQ57DKpfKLU0hg6MdfyRQ3B0PrhOnRgOJ1KTMbsgjqs8rL4JUdE35+Y9EuGFztBuuiicXaBPmwtDQ7GqlBNkJtIbNgw7XTCO6FoGXEeyWcA0fMcKMr7jDBEfn21JJWhRszuQeepjp2lznBo9VSr3xBWV1bHZ7JE6orZ3ckccepJ/sEWaou/E91+yrBSvnlccOf8AusHcnoto8N/C+h4Sh+0Ksiruko/WVDht/pb2C7Xx/wAZLK90+InO1etjiVLlkv4XcDR8G8LNbO4S3KpPm1U3Uu7D0GwV+yRg52RImAAJVww3sva4YKEVGPR5TPNzk5S7MI/SkpmsmsPFEfzFsXw1Rjq0nGvtleUvC/iKbhPxro6iCoMcfxJhfgZDmk7L2h47WyO6+HckHLzOEZI9188qqaWl4imc15bKyXRwOoIO6y/J4Vsi1/oPTZHyeufG+xRvey9ULdJR5gkBxg76Ko8D8fQzRMtV5cIpgeVk50D/AH7FPuE+PoOPfCl1iu83Nd6OPDA4ftWjqD3WTXakfQ3ORrm4dzZx6LkQTnHntGmdXa6Z6QEjCM8wwdiiukZj6lnvhlcZ7kRbKmqcA7Rhec8q0K4West0/lVDRgjLXDUOHoo89EHGlY2kkYeqLG9vnN16pCSCTH1IIoJPNByN0iKNCtBzSAjspE/kouygiiAO+FJlSj0M7OqfW79qEw/BPrecTbJsCyw7J21NIfpCdNOQEhizdkcHRJgYRwgAw2QlAh3CYqOQZXHK7HomIA7IEKBAiDekHjTVLP2SD9laVjaT1UXVfUpSTZRVV9Six2N8hdlAgyFAsEazWjf7LNbkxprnHGuVpdRHJLAY4mue87ABQ0Ph9cbhWGWumZRRk5AcMvP4dEN0G1t0ijRNbtyglWK2cL3u5tD6W3S+Uf8AmyDkb+ZWhWvh/h6xASQUzKiZu8tQOc/gNgnldxLEGtj88BhGg2A/BVPIl0XRwN9sr1v8NIsB12ubG6Z8unbk/mVLM4V4KoXAzUDawgZHxJ5h+WyjaviiONheZDpsSQqXe+Kay41rLfaJyZn6ucNeQdSVHfJ9FyxQj6LjcOJ5Yq02PhempqXH1ugYGshHc43PYKFuFzgslolIle+Z3zSSyOy+Q9SSm9J5FntXlD6zkvkJy6Rx1JKonF17MsbgXg50x6JxVsk3tRS+ML/Pcqo5d8uuMf3VUjc+Vwc8fiNAnVZIJJnOdnGTomNRM1sR8scumq1JUZW7JCt4opbXw3LTsLpKiRpYQNA0Hrnuslkc+prCG5JcVM3yqyOQOSfDFudX1NTNyktij39ScKNc0hdnpr9FSw/Bsmu7m/NNoDjoCvZED+aFvsvNX6NsAZwVJSuGJaaUtcP9J1BXo6lcWtA6LpYv4oUkKys0yAmji5ucgj1UmwNLcpGZjT0TasEyuX2yW3iK0yW+5wNlhf33ae4PQrBeJeG7vwRcSXc9TbHH9XUAZLfRy9HSQkHI3TCuoYa2kkpqmFksbxhzXjIKw6rSw1Eds1/+G3TaqWF3E890V1jmaC1+h7KVE7HxDDtUjxx4fVXDksl44fY+SjHzS0wOTH6juP6Ku2u9wzxBxeM9l5PWaHJppU+v2el0+ohnjcS0sAOSf5ruUB2ToEyhrWyNADgfQJR1S0D5lgaZsiSEbBjQ/gEaaqjhiOTjCiJrjFEzJkAA9VWK2+1VyrhbbPBJWVTjgRxDP59h6q3FilkaUUVTcUrkSt24mgpmEF+T2TeycI8RcZ1DJahj6C2k5Mj/AK3j/SP7q5cF+FraZ7LpxFy1VcTzCI6xxeg7n1WsUtHFBGA1gAGwAXqdD8PHGlPNy/0cHV/JW3HF/wByI4X4QtXDVuZTW+lbGBq525ce5PVWqNo2GyRaAG6JeMFeghA4k5N8scw9uiO850SbTyo2M5JWmHBlyclJ8QYmS8N1XmkBjI3OPsAvmfdpRJf6mUbPle4e2ThfSHxbmfHwPVUsJImrGmBmNwCNT+S+dHEdE2iuwaBhuSMdsFVfI84ohp+2TXCN+qbFeYLhTOIcw6juOoV/uDorzE6707WnzBnkznHosnohhoLSrfw1WTMrW0pm5YZDggnTK46j7NG70WnhK4uoOIoyGcgBGgPVerbJUU9/skbZomuLW5aXDm5XD+y8oxU5pbpkblwAcvQvhxdJGwxxukPK3DRnqsudc2jTidqmWOM8JV9bPa7vZZ6C5UwzIKYkBw6PaOoKK7gaxVLw61cSMbIdoapvKT6ZQeJNgqbtZYeIrMTHdLf87XM0MjP3mnus2o/EaeoijfI17hs/mbktPZRuVXHomsUHw1yaxFYLjbYAJYxI3+OI8wRSCCchVa18ehzm8k749gA0kfmFYoeJ6O4VHJUCJ2dpAOV38kLJ+0Rlp3/yioT6gP67CR8iOYZppmyaZxsUtQseyfD2kHPVWWn0Z3Fx7RZoNWhOmg6JpB9ITxqAFGpRJtSgPVPsQKE/yQZ0XagISCzkGUPRdvqmILqgKMindAEG5IP2S70kWuecNBJ9Arb/AGVUNJNkwfSVNVMGU8L5Cew0U62CCJvPUgyOzgRg/wBShqLmynhwD5TP/bZoFTLKl0aIYG+WRsPDcuR8XVRQ+g+Yo0tottOTz1j3gbnAAUVWcTwU7X80mMbDuqNePEFjA+Bs/Ll344VO+TNCxRRor7lb6L5aTywW/vu/6qCr+LmhriJScZy71WQ3LxEhbEAXnOo5m6A+nuqRd/EOofH/AJaYZJPM3qAhRkyW5RXBslw4xfO6RsNWARphv/RVqq4tgOWCp5XY+YuWP/4trXyCfzuaR2hxpgdlDTX+eSqlMkri+Q5Jz17KxYiHlRq9bxNWVUzBE/nDTysZnBfnurhw5RCgtzqicfr5DzSO6+2eyzLg+me57Kyuc0OAywHortU36ClpzCwuL+rhnCJRrhDhK+WTFyu7G5L35G2Cdyszvt18+ZxD+Yg6JS7XWSojf+tyO3ZVWonJe46n+yshCiuc7AlkLiXO1JUTWykNOE7fIS0/MoiulIjIzphTKir3WQyVPda94acL/wD48+PkjzJWzFw015G6D+eVj0kUlXdo6aIEvkeGNA7k4C9jcOcOMt/C9vtrGjlghazI6nGv88qeGO6RZD9lj8J2GxXuMkEU9Q0Qynsf3T+ei9Cw6DCyLhezDyXRyM0e3GVqVmlklt4jnOZofkeT17H8V0Kork7JVp+XIXO2KICUY5whiQg+PKbvjI6J9j0yge0HXCg4kkyDqqdsrHB7cj2WL+IHhWXiW98LNbBVjL5KUfRN3x2K0DxI8S+G+BKWGnrq2I3GqdyU9IHDnefboPVZnSceXGe4G4VjjMDsxji3kHos2aUJXjkrRr0++L3xdGYQXq6W93JcKKrpXDcSxObg/iErNxkAA1p53u0DQMklb1a7nc+LIy2joXfD5w+eqYHsHsHDVScXDnBnDdUbpNQ21lfj5qnyWhx/2tGg/Bc5/D4n9m6X9nQ/4pkjxVv+jG+GvD/iviwx1t28y0Wx2vz/ALWUejeg9Stl4d4OsvDtMIbZRMi0+aUjL5PVzk3fx5aG1ojkjmEOcedgY/LdWehrKSvgbNR1Ec0Z2cw5XS0eDT4vrj7Ofqc+fJzk6F42ADQJcBcGYCUa3VdFQRh3HNGmEvG3RFazVLMCkkRbDAYIS7R8qIAm11r2220y1BOoGGjueisiVS5M942Iut7nj3ipYiwf73DX+WF4E8R6f4fiKaLGDHO9v8176dGXUUjpNXyZc49yV4m8dLb8DxxVHlwHyB4/EKvWfbE/6HiVMz6gkwBqrrwvUW0V/JcGu+dvLGRsHeqolGVMQPc3BBwR1C4sOVRbLh2bJBRwl4jLi7GjXEZH8lqXBsgp5GFzsNAwvOdi4rq7XiJ4bLCSD8wy5vsVuHCF1pa+mhqIZMnYtBGQqssWlyX4pJm8UdXz0bSSTE4YcD1CwHxEs8HBnHBuVPH/AMMrXB4YNAx56+y1OS/Np6GJreUBoBHMcZVd4r+F4+8P7jbQWGvotQ3TY6ghU4nTp9Mulf8AJGfQVMUsTa2jc05PMRGhpuLI2XI08hc12dHY0WUWbix9iuL6GvcQYn8pGOuVb6ipobkwVlP9b2ktJcMAqTjTpkozvlGsWzid0MrMSu75zjZXy3cWxziPzHtlfj5gNOX/AKryw2/yUzyyYvHKRjB1P4qzW/jMRRsbzueM5Ds7qLg10T3qSpnrCgvVHUu5A8Md2cVNxPY9oc1wI9NV5ssvHAfKxoLsnTmJV6svHDmTBgnaDn6Sc5SUmuyuWnTVxNfajhVq38WUFSwNmcI5PQ5BUzDc6GbVlQw/ipeRGd4px9D7K7ogY5rwC0gjuhKsTK2cdFy5dhAgEBQlFwExMiXMpYm800/MejWf9UxqrkxgDIWtYBvjcrPJvEGnc0csjHAjTB2Ci6vjSEM5ny6n5mknoqHKUuzascYdF8rb6yGPDtT9R1We8S+IEFEws+IDCe+qzziTxJYwSiGbEgOAAflKyu8cTVNfUPc5wOTnOd1KGP8AYpTSL7e/EKWqlexs+Wtzy/Ngn/qqVduJnzRhxkPM4ZI5jv3VSkq3ulLi7XO6bS1Gc9/dXqCRS5tj2a7TOJaZHEfwk517pq+sleAxz9Brgpnk5y73XZJOQU+CNjkzPbqHHPQ9k8slMaq4CebJii+Z3qegUZqdFZaJgpbeyMZyfmPqmIskN7qYTyxSmMDbGiUl4mnfIXPBPNvnVVozFcyXJ1KVIe5kpNXS1D8kBg/0pHmGDkkZ0SDZDy5GvTJRg4k6piCSuDRjKhrlIBCcFTExb3VavE4axzQd0MB54eUIufidbWObzMZL5rv/AIr2/ZKHzY4hjoF5E8FKHzOKpKwt2wwH+q9s8MwAU0ZxrgLTpV2yzqJa7PQtjDflU6GClqW1DdGn5X+3dNrezDRopORodEQRphbLKn2LjfIwh3TSkkPIY3nVhx7joU9bgjKiMDGnXKxHx78f7T4UWM2+3uhreIalp8mm5siIfxvxsP6qX8bvF+Lw84Ungs0Hx99lYfJp2nPJ/qd6D+a+avEt7vHE/ElXd7/VS1FwneXSSS757Y6AdAs2bLSpEulbHl+4qv8AxbxPPxHfLlNVV8r+fzXH6ewaOgHZeifBDiix3KxzVXEdW6qr6Z4jitoOGuGP2jz29F5apHkEwvGvT1UtarhW2m5srKN7mEaOAOOYdisSk07RKE6fPR7Uuni9dnVklFSltNQx/qwylaG49lWG32e4V8lZWTStAH7zzknuvPMniPdopOamHkHGPkcQT7pjU+InEE/NicNJ3PVRcdztmhZ4ro9HXDi630cHmSTtAA/ecqPUeO9RwzdTU2Cu+dpyWfUx/o4LB626V9wkLquqlkB1wXaJkWAp7V6Iy1TfCPoF4Q/pKcKeIhhs92dHZr8Tytgld+rqD3jcev8ApOq3ZrAvkG1s0M7Zo5HMLTzNc04II6gr2L+jz+ks6d1LwVx/Wcz8iKjukp1d0DJD37O6rXh1cofXJyjO4qfXZ66xolYwiMcySNr2EOa4ZBHVLMauonfKKHwHA0yqLfribpefhYXZp4DjI/ed1Km+LLy62WYwwH/M1Hys/wBI6lVSyQYhLnbnurE+aI1xYNQeRpavKP6S9t5KqkuTW6OPI4juvV1eOUlee/0iqVtR4bzVOBzQzMdn8cKrN/FxJxXB5bo3bKXjIIUNSnUKViOAFxsY5DkPx6FStov9xs1S2eiqHRuHZRGcoOYtOMqxpPhkE2ujYoPGaeoshoq+gY+QgjzQdMY3x3THhXxJFl4/gqppPMpJm+RUO5cfKeuD2WWeYOiIJSHqp4Y1SLo5Zey0+MNlZauOpaqmLTT1QEzHN2IOqp1vvtZRhjWzOLW7AnRXevrf8T+H0dPXudz2zaVjeZ5Z0CzA45sNJwlJWlY7p8FuPEjZowZmkvaNHNO59UmeI58jmlcGjUBumqqwecaEoQ9xG6jQbmXWi4ungkyJnsJ0cc5Vws/HTmsBfNzE6ED6ljXOdxlOoK18LSAPmOMO6hJxROORo9JWfjycyCSOcHT5idsK82XjQ1DCZKgZaNfmwMBeUrbxDURy/rJDjHLpsr1aOJXt+d8oAxga7fgq5YzRDP8As9R2njeekqGmCcyx4y5j9h6BaLZeKbdd2NDZBFMf+W47+y8r2niVz2B0shacbn95XC3X3DWywTYdnAycKHMehyxxmj0rp0Xa40WdcJ8cOfKygujsh2jJe3oVojSHMDmkEHYhWRlZjnjcHyAUH5oxRVMrPndHxbMzIc6T/S0O0Ra7jGaWlawvdnGuOiphqMadEk+Un2UqRbuY9qK6aqm55nEpvJN0HZN/NA13KQdKSTkp3REXMmqTL9cJEvJ2Q+YM5wiwFc7ZRgQPZN/MJOUcHRIB7Rs86vij6c2T+CsE82Soezs0lqDuByhPHPJcd1IA5kOd0YOOd9U35wPxSrCSdNPVADmNxIGffCcjbPdNmJcua1mclMBvVyhkRJVRucvmTYCna+YkEdFXS0z17Y27ucG/mVFsDcfBK2GOOKVzdXnmXrzh+PEEbQOi88eF1tFJTwt5cAAD+S9HWBuImH0XRwwqJKTLlRNxGPZP3DQpjSOGApAnLVYVsjqkvixNGNW7juFFX3iV9o4Yqrg35ixn6v1J2U9IwO0Kr/EfC1LdKMNy9gzzFrXfKT7I2OXRKM0uzztceGaviWrmuVfI6armdzOeTt6D0WdcXeDpuEbny0eJgPlqYhh34916qp+H4qEcnLt3Tevt0b26Rgj2VSw12i2U1Lo+et68OuIbJUOcaZ08LMu8xg1AHcKBYCRlfQaXg633KtbHPTtLXtc1wxuC0heHeNuGKnhDxCufD9Q0j4aYhhIxzMOrT+Sz59PtjvRU3Toq0zcO90gRrsndRgPTY4zosoCfKd8IWjBRkI1QBzx+qV44C4PnlfHeq+ICJ2fIic3V/wDq9uyYcD8Mu4m4njpXxl1NEPNmx1A6fiV6ItHDbjPGDGGxsADWAaADorI43NlmJLtmseDvGN1p7dHZr3K+enbpDM85cwdieoW3mrijpXTucOQN5s+ixrhayCnoQ4x9FaHz1bqdtI6ZxiB+krbh3Y1XoeVRyOxetZJebm6reMjZjf4R2TiKmNOwDGEahIiaMp+XMkb0yulHJGap9mNxlF/0Vu7nk1OxWC+OThJ4X3WMnZrXD8HBegL9CXUbi3carzh4yzF3AV0jdv5f9wqs8frZZifo8u0hPmDRSrNBkKIpjhw99VLw4LfZcWHY5CnMcYQcxGiB3tsiFysIUGcCPdFLtNUBdjqUQuPQ6qLZMkrbWyQSPjD+VkrDG7PYqr1DfJq5Is/S4hS7H4cFF3Ef8Re4HfBSfKD2IZyjdET3Q591WSDIQ7XdF06rgdUALslIwAdFM2q4SR1EYBO+gJxqq+CR1SjXka5QF0afbeImBzg4hwboegH5KyW/ihzS2Qzu5c8rdVi0NbLG7LXkZ10KfwXiVr8uIJ7lRcbLY5Wj0dbeLxPLhr2tZtjm1Pqtb4O8SXwMbS1sglgGAMuy5v8A1XjKi4jYyZhcXBvUt6FW2z8WyQyny6jMbXYa8nAKrlAu8sZcM980Fzo7nSiekla9p6dR7p0vLXB/iVUUbWOjqQCDrqTlbvYuO6C72WOrc3kfnlcAcjIS8lcSKpadvmJ82efTOdUV0nskefTqk3SElX2UixeT1RSdBjKTbqVzj0yUgD82uqAuz1SYOq7UJgKB2eqPzcoB5gcjOAUlkA4QcxzogCy279XaA4g5e4lC6QroWmO3QNd/ACkXuJ9lIBVr87pxGct2TNhwfdO4tRoAgB5H3QyO+TGdEWMfKAfzRalwbEdUAQtxlw139UhwvSmt4voosZHmcxHtqkbjJkkYIyrV4U201vF75y3LYI+3UlEVukkNHpjgii8unj+U9FtlmBbC0LNuEaAiJmG7LVbZTubG3RdbZSE2T1I46dlJA5bhR1OzBUi0ZCVEWxNx1XPeC3XZDIBskXj5SnREbT08UgOWhRlRb48ZClXk7BISt+QlG99Me39ERS0DG1okA+lp/ovK36WnBzYLnauMaaMBsw+CqMD94asJ/DI/BetqY/r5MjZhWM/pLURuHgFd3Rta6SkfFVDmIGOV2Dj1wU2t0WmRarn9HgypHzpAsO4SU0tVzakD0SPmVAOcrilg65SAcozGEuTZlXJs9gKsXCVql4k4vt9lponl9TM1hAGzc/MfwGVOKt0hNnonwR4I+B4IF0qYsVFwd5mo1DB9P/VbBb7VGydoDOvZSNqsjKG2Q00EQbFEwMYMbADAUrR0fLKCWrsxweONMjHIn0T1spGtogA3Gmy6WmLZM4UjRRctK0I8kQcdlNY7Qt7TIt2Wt0SRqCzqpGamHISAomqhc3OAqp4pItjkTCVNUySJzHHOi86eN1MWcMXLGjTGStouE80Bc45WHeO93gZ4dTYePOmlbC0dTnU/yCXkai1IHBdo8w0+4ClIToouDV2ikYiQN1yYdkZC7id0kTrsjk51RHHqrWRQQuQZCB2SfRELtMKtskhQOGdUyuJHxLDjUt3TluNE0ugw6I9wj0A1BHdCXbJMZwUGSdMqBIVz0QE69EUHIQ+qADAko2SdkUEZXZAQAbm5SjB6RJXA4O6LAdNlcNiU7p6+WIgCQhoOcdFGg9UYO6oAt1BxXU0oxzHbGQcLXeBr/W1PCvnuuPkh8zi1hdjTQZ/qvOpkLW+ql4LzXQUkUENRIxjG4ADvx/uoTgpFkMjRGueSEnz67IHO0KIHa7JlY4H0oD36IrXaYOqE4AQAI1OUOcooOm6MN0wOz1KDJLgMISdUenaH1kTO7gEAWST5IWMBOjQmvVOan6ymoOuVK6GKs1OU8hOuowmkZGcJ5F7JiHUerU2q3jlIThp+XJwo6tk36IsCBr3Zk5Qtm8CrXz2+rqy35pJwwH0A/wC6xKZ3NMT69V6W8C6RsfCdIXDV7i8/iVdpf8y2FWj0VwtbgyBmWrQ6OmDYwAFWuH2M8luOyuVO0cmV1W7KmDHHg7J00YaisGEp0VbCxvMcFJkZYhqDh+EIwWoAQeMJBw+UhO3NGE3c3OgQ42NSI2En4idrf/bP9VgH6U1XU0vgyKaMkNq6+GF+OrRl2P5BeiTTmFk8p0y0D+a89fpVlj/CaBg/5dcyT8gR/dOvqxSfFnh2fWUn1SPLk6pSYjzD/dJgnGSuKWhC3BVk4HupsniBZbsHECnrInuxp8vMAf5EqvH6cpSJ5aQ4aEahCbT4A+ptPSwzUjHw45XAEEdiiiiMcqgfDe9i58AWaokdl0lJETr15Ar4IWStBGMr0cMiyxX7Mck8cv6G8LeWIAI5bkpbyC0Ywh8vRNQoJSTECwFuCmNTSF2cBSvl+iQncGtJKstEeb4KncrQJmOBaNeq8d/pMvhoeKbVZoHguEbqiUA7ZOB/Qr2HxFeWUdHI4EAgbr54eKXEcvE3ivcri+QvaJfJj1/dboP7rDrJqOJ0aIWV6D3UhHsEwg3ypCIfLnC40C2QfOiI7ZHO2iTd6lWkRIu1KKTk6LnbopPZVskgwPVNrjksi/FLg6pC4fsIztgoQmMQSAuz82caoCQu6qBINlCDgeqDQjZDjAwUAGB0ygzrn/6UGdMboCgDiddCgzg6jVCSNUQlIBYFGyMbpEOJ0whJw1ABs80zW9NynOdE0h3Lu6cDZOwCOdogBwik7IAddkgHMeoRnadEWHXARpNDlA2ACj5yEmDqjjZMR2eicUDea5w4GzspDTKd2wZuTT2BQBMTu5nlI41R5T8x0OUkCc902gHEIGcFPYx2TOL2Txh+VSAOXDkwoqueMO10UjI7AyoSvcSHJMCJeTzk5Xob9H+8irsTqR7svpZSz/4nULzs84Y4+i0LwFvf2f4jNt8jsR1zCwa/vjUf3UsUqkiUf0e+uHajMTdVeKaTmjCzbh17hGwgrQKJ+Y25XTTK5IlW+qMTrukWO0R86KVkKG0+sqMPpRJs8yFugUmCOd1SWcHKUdjBTWZ3KwlCYUErJg63zn+HGCvMf6T9by+FwjcdZKtjW/zK9HVEh+xql2f3gvKH6VdaI+E7LRZ1mqpJPwa3H90pP6Nj5R5Ok1d6IgydFzj8+xQtGi4pYG2wELdCi6ZwhBwfwQgPffg5Vvd4W2B2TrRR/wBFstDV5DcndZD4SUD4/B7hqQtxzW+I/mFptISzC6mJShFMJVItDHB7FzmAJnSTZAGU7J+Vb4ZLRjljpiUhDWZUHcqsNjcAeikq2XkjKq1wlc8OAQ2ycUjL/FK//ZPBlyrnux5UTiMnrjAH5rwXLKZa/wAx5y5zi4n1K9R/pL300tgprKx+H1UvM4f6W6/1wvK2SakHrlcvXy5UC+P7Jen1UjENN1HQaKSh+kLHDsJdBnYA0SD8kpd+yRd7qxiQgTuiHHVTV44YvdjpaWouVBJBFVRNmiedQWkZGcbHHQ6qDO6hOLXY4tPoEHXdJXA5pGe6UaNUhcD+pjHqoobGY9kOmd0DdR3RgN/6KIwfZd164QYwEOxQAJRT9OiE7Ih23SA7TG2UX95CUHVABwUSR2WgDOuiHIwcojRzy+yAHEYAaB2So1G6THojajogBIOPIhBz+CSiJ8lqUGhwgB5AcYIyCjSanJRYBojyfThMBII/TCI06o3XCQBs6J9afv5P+kph19k/tH3x5/0lAElKTz6IjQSe6GUnnwgZtlSYDiIfMngwG4CZxp0NGgJgJzH5cKGrXfKTjopmQA5KhK/6d0mwIeqdyUrzn0R+HrlLaL/R3OAkSU0rZR+B2/JN68kUwx1KbUpIcEg9n004Fr6e78N0VxpnB0c8TZGkHoRlaLSDDQvNn6MVzrKzwmgiqJOZtPM+GP0aDoP5r0hRuJaF08c90UxzRKMOiWGSNkizYJduytKmIyM1RM40wl3DVJOA7Kz0RE3OwMJhVu/VFPnjRRlcT5ZUCQzmx9gTHu8Lxj+lZXeZxPZKBrtIqZ8hHYudj+y9mTHPD7z/APuf2XhT9JuV7/GBsbjlrKKINHbOSoZXWJjfZh7vq6oRtlAfqKHouQyZ2nRCNz7IqOwfKU7A+k3hHHHUeCnDLQBlluib/wD1V0NMWdFRvBQn/wAKrMz90UkYA/8AiFpjmt5c4Xdx/bGrKG9shjTuLH4KlGv5mAqNcAJdAncRPlqOO06JzVobV3zRlV6pa1sbnO0ACsFZ9B9lUOJqiSm4eq54iOdkbnDPcBalyUXR4c/SC4iZe/F6sgheDBQNFM3ByC7dx/M/yWQA/wCYHupW91U9beaqrqHl8ssz3vcepLiolv7UH1XA1E9+Rs0xVKiag3HVSMJUdB9IT6DUquHY5C7hlX7we4C/xpx5HJXRt+yKF7X1BecCV5PyRZ/1EZPoCqCdF6k8EbbSVng/ZGOYYi+rrKmR8WjpHskY1pd3wNAt+jxLNmjCXRzvkNQ9Pp5Tj3/9lyvHCfDVwtlbPcKJtTQXF7YZaiZvI5r25aC1o2xjQ6HAAK8p+Ivh4/hC6Ty0FWK62Nm8nzuUtdC/cMeO+NjsV9IaexWziasNhutM19F5YfysAaebG+QN14T/AElKia3cewcK00hFvpWulaD9b3c7mgvP72AMDtkrdq3jy4XOuUY9DLLjyrHJ2mjD277pvcNRENt0uPqTevOZIx6Lgo7rGwGF2nqu/dyjdQEhgaID6BGHXRA7TCQAZ1yUUnKEnDsIu4ygAM67oMoChaMkhAHPdhpwhhBDMncpOXfCXjHyD1QOxQFKA5Go1RBvlKAaIEf/2Q==" alt="Hossam Eid">
-        <div class="badge"><span class="dot"></span><span data-ru>Открыт к работе</span><span data-en>Open to work</span></div>
+      <h1 style="font-size:clamp(36px,5.4vw,56px);font-weight:800;line-height:1.02;letter-spacing:-1.6px;margin:0 0 16px"><span data-ru>Хоссам Эид</span><span data-en>Hossam Eid</span></h1>
+      <p style="font-size:clamp(16px,2.2vw,20px);color:#5A6875;font-weight:500;margin:0 0 26px;max-width:560px;text-wrap:pretty">
+        <span data-ru>Инженер технической поддержки и системный администратор — от ремонта и сетей до серверов, видеонаблюдения и СКУД. <span style="color:#0F1720;font-weight:600">8+ лет практики.</span></span>
+        <span data-en>IT support engineer and system administrator — from repairs and networks to servers, CCTV and access control. <span style="color:#0F1720;font-weight:600">8+ years of practice.</span></span>
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#5A6875;background:#F5F7FA;border:1px solid #E6EAF0;padding:6px 12px;border-radius:6px">Windows Server</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#5A6875;background:#F5F7FA;border:1px solid #E6EAF0;padding:6px 12px;border-radius:6px">Active Directory</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#5A6875;background:#F5F7FA;border:1px solid #E6EAF0;padding:6px 12px;border-radius:6px">TCP/IP · VLAN</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#5A6875;background:#F5F7FA;border:1px solid #E6EAF0;padding:6px 12px;border-radius:6px">MikroTik</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#5A6875;background:#F5F7FA;border:1px solid #E6EAF0;padding:6px 12px;border-radius:6px">CCTV · СКУД</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#5A6875;background:#F5F7FA;border:1px solid #E6EAF0;padding:6px 12px;border-radius:6px">Python</span>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="#roles" style="display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:600;padding:13px 22px;border-radius:9px;text-decoration:none;background:#1A56A8;color:#FFFFFF;border:1px solid #1A56A8" class="hv4"><span data-ru>Что я умею</span><span data-en>What I do</span> →</a>
+        <a href="CV_Hossam_Eid_IT.pdf" download="" style="display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:600;padding:13px 22px;border-radius:9px;text-decoration:none;background:#FFFFFF;color:#0F1720;border:1px solid #D9DFE8" class="hv3">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg>
+          <span data-ru>Скачать резюме</span><span data-en>Download CV</span>
+        </a>
       </div>
     </div>
+    
+      <div style="position:relative;width:212px;height:252px;flex-shrink:0">
+        <img src="assets/portrait.jpg" alt="Хоссам Эид" style="width:100%;height:100%;object-fit:cover;border-radius:14px;border:1px solid #E6EAF0;display:block" />
+        <div style="position:absolute;bottom:-12px;left:-16px;background:#FFFFFF;border:1px solid #E6EAF0;border-radius:9px;padding:8px 13px;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#0F1720;display:flex;align-items:center;gap:8px;box-shadow:0 6px 20px -10px rgba(15,23,32,.25)">
+          <span style="width:7px;height:7px;border-radius:50%;background:#16A34A;display:block;animation:pulseDot 2s infinite"></span>
+          <span data-ru>Открыт к работе</span><span data-en>Open to work</span>
+        </div>
+      </div>
+    
+  </div>
 
-    <div class="metrics reveal">
-      <div class="metric"><div class="num mono">8<span class="u">+</span></div><div class="lbl" data-ru>лет опыта</div><div class="lbl" data-en>years experience</div></div>
-      <div class="metric"><div class="num mono">L1/L2</div><div class="lbl" data-ru>техподдержка</div><div class="lbl" data-en>support</div></div>
-      <div class="metric"><div class="num mono">C2<span class="u"></span></div><div class="lbl" data-ru>English · C1 Русский</div><div class="lbl" data-en>English · C1 Russian</div></div>
-      <div class="metric"><div class="num mono">2</div><div class="lbl" data-ru>страны · EG/RU</div><div class="lbl" data-en>countries · EG/RU</div></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:#E6EAF0;border:1px solid #E6EAF0;border-radius:12px;overflow:hidden;margin-top:56px">
+    <div style="background:#FFFFFF;padding:22px 18px">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:27px;font-weight:600;letter-spacing:-1px">8<span style="color:#1A56A8">+</span></div>
+      <div style="font-size:12px;color:#8A96A3;margin-top:4px"><span data-ru>лет опыта</span><span data-en>years of experience</span></div>
+    </div>
+    <div style="background:#FFFFFF;padding:22px 18px">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:27px;font-weight:600;letter-spacing:-1px">L1<span style="color:#1A56A8">–</span>L3</div>
+      <div style="font-size:12px;color:#8A96A3;margin-top:4px"><span data-ru>линии поддержки</span><span data-en>support lines</span></div>
+    </div>
+    <div style="background:#FFFFFF;padding:22px 18px">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:27px;font-weight:600;letter-spacing:-1px">C2 / C1</div>
+      <div style="font-size:12px;color:#8A96A3;margin-top:4px"><span data-ru>English · Русский</span><span data-en>English · Russian</span></div>
+    </div>
+    <div style="background:#FFFFFF;padding:22px 18px">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:27px;font-weight:600;letter-spacing:-1px">ВНЖ</div>
+      <div style="font-size:12px;color:#8A96A3;margin-top:4px"><span data-ru>РФ · работа без ограничений</span><span data-en>RF permit · unrestricted work</span></div>
     </div>
   </div>
 </header>
 
-<section id="about">
-  <div class="wrap">
-    <div class="sec-head reveal"><span class="sec-num mono">01</span><span class="sec-title" data-ru>О себе</span><span class="sec-title" data-en>About</span><span class="sec-line"></span></div>
-    <p class="about-text reveal" data-ru>IT-специалист с более чем <strong>7 годами практического опыта</strong> в технической поддержке, ремонте компьютерной техники и системном администрировании. Работал в семейном IT-сервисе (Египет), сейчас веду частную практику в Казани: обслуживаю технику для студентов, ресторанов и малого бизнеса. Знаю Windows Server и Active Directory, настраиваю сети и системы видеонаблюдения. <strong>Дополнительно программирую на Python</strong> — автоматизирую рутинные задачи.</p>
-    <p class="about-text reveal" data-en>IT specialist with over <strong>7 years of hands-on experience</strong> in technical support, computer repair and system administration. Worked in a family IT service (Egypt), now running a private practice in Kazan: serving students, restaurants and small businesses. Skilled in Windows Server and Active Directory, network setup and video surveillance systems. <strong>I also program in Python</strong> — automating routine tasks.</p>
-    <div class="about-highlights reveal">
-      <div class="ahl"><svg viewBox="0 0 24 24" fill="none" stroke="#5b9bd5" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg><span data-ru>ВНЖ РФ · работа без ограничений</span><span data-en>RF residence permit · unrestricted work</span></div>
-      <div class="ahl"><svg viewBox="0 0 24 24" fill="none" stroke="#6fc7c3" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg><span data-ru>Python · автоматизация · Docker</span><span data-en>Python · automation · Docker</span></div>
-      <div class="ahl"><svg viewBox="0 0 24 24" fill="none" stroke="#e0a458" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4-6.3-4.6L5.7 21 8 14 2 9.4h7.6z"/></svg><span data-ru>Красный диплом · English C2</span><span data-en>Honors degree · English C2</span></div>
+<section id="about" style="max-width:1080px;margin:0 auto;padding:clamp(48px,7vw,72px) clamp(16px,4vw,28px) 0">
+  <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:32px">
+    <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#1A56A8">// 01</span>
+    <span style="font-size:clamp(22px,3vw,28px);font-weight:700;letter-spacing:-.6px"><span data-ru>О себе</span><span data-en>About</span></span>
+    <span style="flex:1;height:1px;background:#E6EAF0;align-self:center"></span>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:clamp(28px,4vw,48px);align-items:start">
+    <div>
+      <p style="font-size:16.5px;color:#5A6875;line-height:1.75;margin:0;text-wrap:pretty">
+        <span data-ru>IT-специалист с более чем <strong style="color:#0F1720;font-weight:600">7 годами практического опыта</strong> в технической поддержке, ремонте компьютерной техники и системном администрировании. Работал в семейном IT-сервисе в Египте, сейчас веду частную практику в Казани: обслуживаю технику, сети и видеонаблюдение для студентов, ресторанов и малого бизнеса.</span>
+        <span data-en>IT specialist with over <strong style="color:#0F1720;font-weight:600">7 years of hands-on experience</strong> in technical support, computer repair and system administration. Worked in a family IT service in Egypt, now running a private practice in Kazan: serving equipment, networks and CCTV for students, restaurants and small businesses.</span>
+      </p>
+      <p style="font-size:16.5px;color:#5A6875;line-height:1.75;margin:16px 0 0;text-wrap:pretty">
+        <span data-ru>Работаю с Windows Server и Active Directory, строю локальные сети и структурированные кабельные системы, монтирую IP-видеонаблюдение и СКУД. <strong style="color:#0F1720;font-weight:600">Дополнительно программирую на Python</strong> — автоматизирую рутинные задачи поддержки и администрирования.</span>
+        <span data-en>I work with Windows Server and Active Directory, build LANs and structured cabling, install IP surveillance and access-control systems. <strong style="color:#0F1720;font-weight:600">I also program in Python</strong> — automating routine support and admin tasks.</span>
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:26px">
+        <div style="display:flex;align-items:center;gap:9px;font-size:13px;color:#5A6875;background:#F5F7FA;border:1px solid #E6EAF0;padding:9px 14px;border-radius:8px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1A56A8" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><path d="M22 4L12 14.01l-3-3"></path></svg><span data-ru>Бессрочный ВНЖ РФ</span><span data-en>Permanent RF residence permit</span></div>
+        <div style="display:flex;align-items:center;gap:9px;font-size:13px;color:#5A6875;background:#F5F7FA;border:1px solid #E6EAF0;padding:9px 14px;border-radius:8px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1A56A8" stroke-width="2"><path d="M12 21s-7-5.2-7-10a7 7 0 1 1 14 0c0 4.8-7 10-7 10z"></path><circle cx="12" cy="11" r="2.5"></circle></svg><span data-ru>Казань · переезд и командировки</span><span data-en>Kazan · relocation & travel</span></div>
+        <div style="display:flex;align-items:center;gap:9px;font-size:13px;color:#5A6875;background:#F5F7FA;border:1px solid #E6EAF0;padding:9px 14px;border-radius:8px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1A56A8" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4-6.3-4.6L5.7 21 8 14 2 9.4h7.6z"></path></svg><span data-ru>Красный диплом · English C2</span><span data-en>Honors degree · English C2</span></div>
+      </div>
+    </div>
+    <div style="border:1px solid #E6EAF0;border-radius:12px;padding:24px;background:#F5F7FA">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:1.2px;text-transform:uppercase;color:#8A96A3;margin-bottom:16px"><span data-ru>Ищу позиции</span><span data-en>Target roles</span></div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;gap:10px;font-size:14px;color:#0F1720;font-weight:500"><span style="color:#1A56A8">▹</span><span data-ru>Инженер технической поддержки</span><span data-en>Technical support engineer</span></div>
+        <div style="display:flex;gap:10px;font-size:14px;color:#0F1720;font-weight:500"><span style="color:#1A56A8">▹</span><span data-ru>Специалист техподдержки (L2 / L3)</span><span data-en>Technical support specialist (L2 / L3)</span></div>
+        <div style="display:flex;gap:10px;font-size:14px;color:#0F1720;font-weight:500"><span style="color:#1A56A8">▹</span><span data-ru>Системный администратор</span><span data-en>System administrator</span></div>
+        <div style="display:flex;gap:10px;font-size:14px;color:#0F1720;font-weight:500"><span style="color:#1A56A8">▹</span><span data-ru>Инженер сетевой инфраструктуры</span><span data-en>Network infrastructure engineer</span></div>
+        <div style="display:flex;gap:10px;font-size:14px;color:#0F1720;font-weight:500"><span style="color:#1A56A8">▹</span><span data-ru>Специалист IT / ИТ-инженер</span><span data-en>IT specialist / IT engineer</span></div>
+        <div style="display:flex;gap:10px;font-size:14px;color:#0F1720;font-weight:500"><span style="color:#1A56A8">▹</span><span data-ru>Инженер систем видеонаблюдения и СКУД</span><span data-en>CCTV & access control engineer</span></div>
+      </div>
+      <div style="height:1px;background:#E6EAF0;margin:20px 0"></div>
+      <div style="font-size:13px;color:#5A6875;line-height:1.6"><span data-ru>Полная занятость · на месте работодателя или гибрид. Готов к переезду: Москва, Санкт-Петербург, Новосибирск.</span><span data-en>Full-time · on-site or hybrid. Open to relocation: Moscow, Saint Petersburg, Novosibirsk.</span></div>
     </div>
   </div>
 </section>
 
-<section id="services">
-  <div class="wrap">
-    <div class="sec-head reveal"><span class="sec-num mono">02</span><span class="sec-title" data-ru>Что я делаю</span><span class="sec-title" data-en>What I do</span><span class="sec-line"></span></div>
-    <div class="svc-grid">
-      <div class="svc reveal">
-        <div class="svc-ic">🖥️</div>
-        <h3 data-ru>Ремонт и техподдержка</h3><h3 data-en>Repair & support</h3>
-        <ul>
-          <li data-ru>Диагностика и ремонт ПК и ноутбуков</li><li data-en>PC & laptop diagnostics and repair</li>
-          <li data-ru>Сборка и модернизация ПК</li><li data-en>PC assembly & upgrades</li>
-          <li data-ru>Windows (7/10/11), BIOS/UEFI, ПО</li><li data-en>Windows (7/10/11), BIOS/UEFI, software</li>
-          <li data-ru>Поддержка L1/L2 (AnyDesk, RDP)</li><li data-en>L1/L2 support (AnyDesk, RDP)</li>
-        </ul>
-      </div>
-      <div class="svc reveal">
-        <div class="svc-ic">🌐</div>
-        <h3 data-ru>Сети и инфраструктура</h3><h3 data-en>Networks & infrastructure</h3>
-        <ul>
-          <li data-ru>Настройка LAN, роутеров, Wi-Fi</li><li data-en>LAN, routers, Wi-Fi setup</li>
-          <li data-ru>TCP/IP, DNS, DHCP, VPN</li><li data-en>TCP/IP, DNS, DHCP, VPN</li>
-          <li data-ru>Прокладка кабелей, инфраструктура</li><li data-en>Cabling & network infrastructure</li>
-          <li data-ru>Оргтехника (принтеры, МФУ)</li><li data-en>Office equipment (printers, MFP)</li>
-        </ul>
-      </div>
-      <div class="svc reveal">
-        <div class="svc-ic">🔐</div>
-        <h3 data-ru>Windows Server / Админ.</h3><h3 data-en>Windows Server / Admin</h3>
-        <ul>
-          <li data-ru>Active Directory: учётные записи, права</li><li data-en>Active Directory: accounts, permissions</li>
-          <li data-ru>Windows Server 2016/2019</li><li data-en>Windows Server 2016/2019</li>
-          <li data-ru>Group Policy, резервное копирование</li><li data-en>Group Policy, backups</li>
-          <li data-ru>Восстановление систем</li><li data-en>System recovery</li>
-        </ul>
-      </div>
-      <div class="svc reveal">
-        <div class="svc-ic">📹</div>
-        <h3 data-ru>Видеонаблюдение</h3><h3 data-en>Video surveillance</h3>
-        <ul>
-          <li data-ru>Монтаж IP и аналоговых камер</li><li data-en>IP & analog camera installation</li>
-          <li data-ru>Настройка DVR/NVR-регистраторов</li><li data-en>DVR/NVR configuration</li>
-          <li data-ru>ПО, запись, удалённый доступ</li><li data-en>Software, recording, remote access</li>
-          <li data-ru>Решения для бизнеса и ресторанов</li><li data-en>Business & restaurant solutions</li>
-        </ul>
-      </div>
-      <div class="svc reveal">
-        <div class="svc-ic">⚙️</div>
-        <h3 data-ru>Автоматизация</h3><h3 data-en>Automation</h3>
-        <ul>
-          <li data-ru>Python-скрипты для рутинных задач</li><li data-en>Python scripts for routine tasks</li>
-          <li data-ru>Обработка данных, отчёты</li><li data-en>Data processing, reports</li>
-          <li data-ru>Резервное копирование</li><li data-en>Backup automation</li>
-          <li data-ru>Основы Docker и Linux</li><li data-en>Docker & Linux basics</li>
-        </ul>
-      </div>
-      <div class="svc reveal">
-        <div class="svc-ic">🤝</div>
-        <h3 data-ru>Работа с клиентами</h3><h3 data-en>Client work</h3>
-        <ul>
-          <li data-ru>Приём и обработка заявок</li><li data-en>Ticket intake & processing</li>
-          <li data-ru>Консультации по оборудованию</li><li data-en>Equipment consulting</li>
-          <li data-ru>Учёт техники, рекомендации</li><li data-en>Asset tracking, recommendations</li>
-          <li data-ru>Очно и удалённо</li><li data-en>On-site & remote</li>
-        </ul>
+<section id="roles" style="max-width:1080px;margin:0 auto;padding:clamp(48px,7vw,72px) clamp(16px,4vw,28px) 0">
+  <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:32px">
+    <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#1A56A8">// 02</span>
+    <span style="font-size:clamp(22px,3vw,28px);font-weight:700;letter-spacing:-.6px"><span data-ru>Что я делаю</span><span data-en>What I do</span></span>
+    <span style="flex:1;height:1px;background:#E6EAF0;align-self:center"></span>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
+    <div style="border:1px solid #E6EAF0;border-radius:12px;padding:24px;background:#FFFFFF" class="hv5">
+      <div style="width:38px;height:38px;border-radius:9px;background:#F5F7FA;border:1px solid #E6EAF0;display:flex;align-items:center;justify-content:center;margin-bottom:14px"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1A56A8" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg></div>
+      <h3 style="font-size:16px;font-weight:700;margin:0 0 10px;letter-spacing:-.2px"><span data-ru>Техподдержка L1–L3</span><span data-en>L1–L3 support</span></h3>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="font-size:13.5px;color:#5A6875;line-height:1.5"><span data-ru>Приём, разбор и эскалация заявок</span><span data-en>Ticket intake, triage and escalation</span></div>
+        <div style="font-size:13.5px;color:#5A6875;line-height:1.5"><span data-ru>Диагностика и ремонт ПК и ноутбуков</span><span data-en>PC & laptop diagnostics and repair</span></div>
+        <div style="font-size:13.5px;color:#5A6875;line-height:1.5"><span data-ru>Windows 7/10/11, BIOS/UEFI, ПО, драйверы</span><span data-en>Windows 7/10/11, BIOS/UEFI, software, drivers</span></div>
+        <div style="font-size:13.5px;color:#5A6875;line-height:1.5"><span data-ru>Удалённая поддержка: AnyDesk, RDP, TeamViewer</span><span data-en>Remote support: AnyDesk, RDP, TeamViewer</span></div>
       </div>
     </div>
-  </div>
-</section>
-
-<section id="skills">
-  <div class="wrap">
-    <div class="sec-head reveal"><span class="sec-num mono">03</span><span class="sec-title" data-ru>Навыки</span><span class="sec-title" data-en>Skills</span><span class="sec-line"></span></div>
-    <div class="skills-grid">
-      <div class="skill-cat reveal"><h4 data-ru>Поддержка и ПК</h4><h4 data-en>Support & PC</h4><div class="skill-tags"><span>IT Support</span><span>Service Desk</span><span>Диагностика ПК</span><span>Сборка ПК</span><span>Windows 10/11</span><span>Установка ПО</span><span>Hardware</span><span>Восстановление данных</span></div></div>
-      <div class="skill-cat reveal"><h4 data-ru>Сети</h4><h4 data-en>Networks</h4><div class="skill-tags"><span>LAN / Wi-Fi</span><span>TCP/IP</span><span>DNS</span><span>DHCP</span><span>VPN</span><span>Роутеры</span></div></div>
-      <div class="skill-cat reveal"><h4 data-ru>Серверы / Админ.</h4><h4 data-en>Servers / Admin</h4><div class="skill-tags"><span>Windows Server</span><span>Active Directory</span><span>Group Policy</span><span>Linux</span><span>Backup</span></div></div>
-      <div class="skill-cat reveal"><h4 data-ru>Доп. навыки</h4><h4 data-en>Extra</h4><div class="skill-tags"><span>Python</span><span>Docker</span><span>Автоматизация</span><span>Видеонаблюдение</span><span>AnyDesk / RDP</span><span>MS Office 365</span></div></div>
+    <div style="border:1px solid #E6EAF0;border-radius:12px;padding:24px;background:#FFFFFF" class="hv5">
+      <div style="width:38px;height:38px;border-radius:9px;background:#F5F7FA;border:1px solid #E6EAF0;display:flex;align-items:center;justify-content:center;margin-bottom:14px"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1A56A8" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20z"></path></svg></div>
+      <h3 style="font-size:16px;font-weight:700;margin:0 0 10px;letter-spacing:-.2px"><span data-ru>Сетевая инфраструктура</span><span data-en>Network infrastructure</span></h3>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="font-size:13.5px;color:#5A6875;line-height:1.5"><span data-ru>LAN, Wi-Fi, коммутаторы, маршрутизаторы</span><span data-en>LAN, Wi-Fi, switches, routers</span></div>
+        <div style="font-size:13.5px;color:#5A6875;line-height:1.5"><span data-ru>TCP/IP, DNS, DHCP, NAT, VLAN, VPN</span><span data-en>TCP/IP, DNS, DHCP, NAT, VLAN, VPN</span></div>
+        <div style="font-size:13.5px;color:#5A6875;line-height:1.5"><span data-ru>СКС: прокладка и обжим, патч-панели, PoE</span><span data-en>Structured cabling, patch panels, PoE</span></div>
+        <div style="font-size:13.5px;color:#5A6875;line-height:1.5"><span data-ru>Поиск и устранение сетевых неисправностей</span><span data-en>Network troubleshooting</span></div>
+      </div>
     </div>
-  </div>
-</section>
-
-<section id="experience">
-  <div class="wrap">
-    <div class="sec-head reveal"><span class="sec-num mono">04</span><span class="sec-title" data-ru>Опыт и образование</span><span class="sec-title" data-en>Experience & Education</span><span class="sec-line"></span></div>
-    <div class="tl">
-      <div class="tl-item reveal">
-        <div class="tl-date mono" data-ru>Сентябрь 2021 — наст. время</div><div class="tl-date mono" data-en>September 2021 — present</div>
-        <h4 data-ru>IT-специалист · Частная практика</h4><h4 data-en>IT Specialist · Private practice</h4>
-        <div class="org" data-ru>Казань</div><div class="org" data-en>Kazan</div>
-        <p data-ru>Ремонт техники, настройка сетей и видеонаблюдения для студентов, ресторанов и малого бизнеса. Python-автоматизация рутинных задач.</p>
-        <p data-en>Equipment repair, network and CCTV setup for students, restaurants and small businesses. Python automation of routine tasks.</p>
+    <div style="border:1px solid #E6EAF0;border-radius:12px;padding:24px;background:#FFFFFF" class="hv5">
+      <div style="width:38px;height:38px;border-radius:9px;background:#F5F7FA;border:1px solid #E6EAF0;display:flex;align-items:center;justify-content:center;margin-bottom:14px"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1A56A8" stroke-width="1.8"><rect x="3" y="4" width="18" height="6" rx="1.5"></rect><rect x="3" y="14" width="18" height="6" rx="1.5"></rect><path d="M7 7h.01M7 17h.01"></path></svg></div>
+      <h3 style="font-size:16px;font-weight:700;margin:0 0 10px;letter-spacing:-.2px"><span data-ru>Серверы и администрирование</span><span data-en>Servers & administration</span></h3>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="font-size:13.5px;color:#5A6875;line-height:1.5"><span data-ru>Windows Server 2016/2019: установка, настройка</span><span data-en>Windows Server 2016/2019: setup & config</span></div>
+        <div style="font-size:13.5px;color:#5A6875;line-height:1.5"><span data-ru>Active Directory: учётные записи, права, GPO</span><span data-en>Active Directory: accounts, rights, GPO</span></div>
+        <div style="font-size:13.5px;color:#5A6875;line-height:1.5"><span data-ru>Файловые серверы, RAID, резервное копирование</span><span data-en>File servers, RAID, backups</span></div>
+        <div style="font-size:13.5px;color:#5A6875;line-height:1.5"><span data-ru>Восстановление работоспособности систем</span><span data-en>System recovery</span></div>
       </div>
-      <div class="tl-item reveal">
-        <div class="tl-date mono" data-ru>Январь 2018 — Май 2021</div><div class="tl-date mono" data-en>January 2018 — May 2021</div>
-        <h4 data-ru>IT Support · Семейный IT-сервис</h4><h4 data-en>IT Support · Family IT service</h4>
-        <div class="org" data-ru>Египет</div><div class="org" data-en>Egypt</div>
-        <p data-ru>Ремонт и обслуживание ПК, настройка сетей, Windows Server, Active Directory и систем видеонаблюдения.</p>
-        <p data-en>PC repair & maintenance, network setup, Windows Server, Active Directory and video surveillance systems.</p>
+    </div>
+    <div style="border:1px solid #E6EAF0;border-radius:12px;padding:24px;background:#FFFFFF" class="hv5">
+      <div style="width:38px;height:38px;border-radius:9px;background:#F5F7FA;border:1px solid #E6EAF0;display:flex;align-items:center;justify-content:center;margin-bottom:14px"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1A56A8" stroke-width="1.8"><path d="M3 7h11v10H3z"></path><path d="M14 10l7-3v10l-7-3"></path></svg></div>
+      <h3 style="font-size:16px;font-weight:700;margin:0 0 10px;letter-spacing:-.2px"><span data-ru>Видеонаблюдение и СКУД</span><span data-en>CCTV & access control</span></h3>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="font-size:13.5px;color:#5A6875;line-height:1.5"><span data-ru>Монтаж IP и аналоговых камер, PoE-питание</span><span data-en>IP & analog camera installation, PoE</span></div>
+        <div style="font-size:13.5px;color:#5A6875;line-height:1.5"><span data-ru>Настройка DVR/NVR, записи и архива</span><span data-en>DVR/NVR, recording and archive setup</span></div>
+        <div style="font-size:13.5px;color:#5A6875;line-height:1.5"><span data-ru>Удалённый доступ и мобильный просмотр</span><span data-en>Remote and mobile access</span></div>
+        <div style="font-size:13.5px;color:#5A6875;line-height:1.5"><span data-ru>СКУД: контроллеры, замки, карты доступа</span><span data-en>ACS: controllers, locks, access cards</span></div>
       </div>
-      <div class="tl-item edu reveal">
-        <div class="tl-date mono">2021 — 2025</div>
-        <h4 data-ru>Бакалавриат — Программная инженерия</h4><h4 data-en>Bachelor's — Software Engineering</h4>
-        <div class="org">ИТИС КФУ</div>
-        <p class="hon" data-ru>★ Диплом с отличием (красный диплом)</p><p class="hon" data-en>★ Graduated with honors</p>
+    </div>
+    <div style="border:1px solid #E6EAF0;border-radius:12px;padding:24px;background:#FFFFFF" class="hv5">
+      <div style="width:38px;height:38px;border-radius:9px;background:#F5F7FA;border:1px solid #E6EAF0;display:flex;align-items:center;justify-content:center;margin-bottom:14px"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1A56A8" stroke-width="1.8"><path d="M9 18l-5-6 5-6M15 6l5 6-5 6"></path></svg></div>
+      <h3 style="font-size:16px;font-weight:700;margin:0 0 10px;letter-spacing:-.2px"><span data-ru>Автоматизация</span><span data-en>Automation</span></h3>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="font-size:13.5px;color:#5A6875;line-height:1.5"><span data-ru>Python-скрипты для рутинных задач</span><span data-en>Python scripts for routine tasks</span></div>
+        <div style="font-size:13.5px;color:#5A6875;line-height:1.5"><span data-ru>Обработка данных, отчёты, инвентаризация</span><span data-en>Data processing, reports, asset inventory</span></div>
+        <div style="font-size:13.5px;color:#5A6875;line-height:1.5"><span data-ru>Автоматизация резервного копирования</span><span data-en>Backup automation</span></div>
+        <div style="font-size:13.5px;color:#5A6875;line-height:1.5"><span data-ru>Основы Docker, Linux, Bash</span><span data-en>Docker, Linux and Bash basics</span></div>
+      </div>
+    </div>
+    <div style="border:1px solid #E6EAF0;border-radius:12px;padding:24px;background:#FFFFFF" class="hv5">
+      <div style="width:38px;height:38px;border-radius:9px;background:#F5F7FA;border:1px solid #E6EAF0;display:flex;align-items:center;justify-content:center;margin-bottom:14px"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1A56A8" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9.5" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path></svg></div>
+      <h3 style="font-size:16px;font-weight:700;margin:0 0 10px;letter-spacing:-.2px"><span data-ru>Работа с пользователями</span><span data-en>Working with users</span></h3>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="font-size:13.5px;color:#5A6875;line-height:1.5"><span data-ru>Консультации по подбору оборудования</span><span data-en>Equipment selection consulting</span></div>
+        <div style="font-size:13.5px;color:#5A6875;line-height:1.5"><span data-ru>Настройка рабочих мест и оргтехники</span><span data-en>Workstation and office equipment setup</span></div>
+        <div style="font-size:13.5px;color:#5A6875;line-height:1.5"><span data-ru>Учёт техники и технические рекомендации</span><span data-en>Asset tracking and technical recommendations</span></div>
+        <div style="font-size:13.5px;color:#5A6875;line-height:1.5"><span data-ru>Русский C1 · English C2 · арабский — родной</span><span data-en>Russian C1 · English C2 · Arabic native</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="contact" class="contact">
-  <div class="wrap">
-    <h2 data-ru>Нужна <span class="grad">IT-помощь?</span></h2>
-    <h2 data-en>Need <span class="grad">IT help?</span></h2>
-    <p data-ru>Открыт к позициям в IT-поддержке, системном администрировании и DevOps. Очно или гибрид.</p>
-    <p data-en>Open to roles in IT support, system administration and DevOps. On-site or hybrid.</p>
-    <div class="contact-links">
-      <a class="clink" href="mailto:hossameid752@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 5L2 7"/></svg>hossameid752@gmail.com</a>
-      <a class="clink" href="https://t.me/enghossameid" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 3L2 10.5l6 2.3L18 6l-8 8.5v4l3-3 4 3z"/></svg>@enghossameid</a>
-      <a class="clink" href="tel:+79272478920"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+7 927 247-89-20</a>
-      <a class="clink" href="CV_Hossam_Eid_IT.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><span data-ru>Скачать CV</span><span data-en>Download CV</span></a>
+<section id="skills" style="max-width:1080px;margin:0 auto;padding:clamp(48px,7vw,72px) clamp(16px,4vw,28px) 0">
+  <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:32px">
+    <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#1A56A8">// 03</span>
+    <span style="font-size:clamp(22px,3vw,28px);font-weight:700;letter-spacing:-.6px"><span data-ru>Навыки</span><span data-en>Skills</span></span>
+    <span style="flex:1;height:1px;background:#E6EAF0;align-self:center"></span>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">
+    <div style="border:1px solid #E6EAF0;border-radius:12px;padding:22px;background:#FFFFFF">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:1.1px;text-transform:uppercase;color:#1A56A8;margin-bottom:14px"><span data-ru>Поддержка и Service Desk</span><span data-en>Support & Service Desk</span></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">IT Support L1 / L2 / L3</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">Service Desk</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">Helpdesk / заявки</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">Инцидент-менеджмент</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">SLA</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">AnyDesk / RDP / TeamViewer</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">Удалённая поддержка</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">Работа с пользователями</span>
+      </div>
+    </div>
+    <div style="border:1px solid #E6EAF0;border-radius:12px;padding:22px;background:#FFFFFF">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:1.1px;text-transform:uppercase;color:#1A56A8;margin-bottom:14px"><span data-ru>ПК и оборудование</span><span data-en>Hardware & workstations</span></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">Диагностика и ремонт ПК</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">Сборка и модернизация</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">Ноутбуки и периферия</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">BIOS / UEFI</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">Восстановление данных</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">Принтеры, МФУ, сканеры</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">Настройка рабочих мест</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">Учёт техники</span>
+      </div>
+    </div>
+    <div style="border:1px solid #E6EAF0;border-radius:12px;padding:22px;background:#FFFFFF">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:1.1px;text-transform:uppercase;color:#1A56A8;margin-bottom:14px"><span data-ru>Сети</span><span data-en>Networking</span></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">LAN / Wi-Fi</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">TCP/IP</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">DNS · DHCP</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">VLAN</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">NAT · маршрутизация</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">VPN</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">MikroTik · Keenetic · TP-Link</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">Коммутаторы · PoE</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">СКС · обжим RJ-45</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">Диагностика сети</span>
+      </div>
+    </div>
+    <div style="border:1px solid #E6EAF0;border-radius:12px;padding:22px;background:#FFFFFF">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:1.1px;text-transform:uppercase;color:#1A56A8;margin-bottom:14px"><span data-ru>Серверы и ОС</span><span data-en>Servers & OS</span></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">Windows Server 2016 / 2019</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">Active Directory</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">Group Policy</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">Windows 10 / 11</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">Файловые серверы</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">Backup · RAID</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">Linux (Ubuntu / Debian)</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">Bash</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">MS Office 365</span>
+      </div>
+    </div>
+    <div style="border:1px solid #E6EAF0;border-radius:12px;padding:22px;background:#FFFFFF">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:1.1px;text-transform:uppercase;color:#1A56A8;margin-bottom:14px"><span data-ru>Видеонаблюдение и СКУД</span><span data-en>CCTV & access control</span></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">IP и аналоговые камеры</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">DVR / NVR</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">Hikvision · Dahua</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">PoE-питание</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">Удалённый просмотр</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">СКУД: контроллеры и замки</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">Карты и ключи доступа</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">Монтаж и пусконаладка</span>
+      </div>
+    </div>
+    <div style="border:1px solid #E6EAF0;border-radius:12px;padding:22px;background:#FFFFFF">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:1.1px;text-transform:uppercase;color:#1A56A8;margin-bottom:14px"><span data-ru>Автоматизация и прочее</span><span data-en>Automation & extras</span></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">Python</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">Автоматизация задач</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">Docker</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">Git</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">Отчёты и обработка данных</span>
+        <span style="font-size:12.5px;color:#3D4A57;background:#F5F7FA;border:1px solid #E6EAF0;padding:5px 11px;border-radius:6px">Техническая документация</span>
+      </div>
     </div>
   </div>
 </section>
 
-<footer>
-  <div class="wrap"><p>© 2026 Hossam Eid · Kazan · IT Support & SysAdmin</p></div>
+<section id="experience" style="max-width:1080px;margin:0 auto;padding:clamp(48px,7vw,72px) clamp(16px,4vw,28px) 0">
+  <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:32px">
+    <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#1A56A8">// 04</span>
+    <span style="font-size:clamp(22px,3vw,28px);font-weight:700;letter-spacing:-.6px"><span data-ru>Опыт и образование</span><span data-en>Experience & education</span></span>
+    <span style="flex:1;height:1px;background:#E6EAF0;align-self:center"></span>
+  </div>
+  <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:0">
+    <div data-tl-row="" style="display:grid;grid-template-columns:minmax(104px,180px) minmax(0,1fr);gap:6px 24px;padding:24px 0;border-top:1px solid #E6EAF0">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#8A96A3"><span data-ru>Сен 2021 — наст. время</span><span data-en>Sep 2021 — present</span></div>
+      <div>
+        <h4 style="font-size:17px;font-weight:700;margin:0 0 3px"><span data-ru>IT-специалист · Частная практика</span><span data-en>IT specialist · Private practice</span></h4>
+        <div style="font-size:13.5px;color:#1A56A8;margin-bottom:9px"><span data-ru>Компьютерный сервис · Казань</span><span data-en>Computer service · Kazan</span></div>
+        <p style="font-size:14px;color:#5A6875;line-height:1.65;margin:0"><span data-ru>Ремонт и техподдержка (L1/L2) очно и удалённо, настройка локальных сетей и рабочих мест, монтаж систем видеонаблюдения для студентов, ресторанов и малого бизнеса. Python-автоматизация рутинных задач и резервного копирования.</span><span data-en>Repair and L1/L2 support on-site and remotely, LAN and workstation setup, CCTV installation for students, restaurants and small businesses. Python automation of routine tasks and backups.</span></p>
+      </div>
+    </div>
+    <div data-tl-row="" style="display:grid;grid-template-columns:minmax(104px,180px) minmax(0,1fr);gap:6px 24px;padding:24px 0;border-top:1px solid #E6EAF0">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#8A96A3"><span data-ru>Янв 2018 — Май 2021</span><span data-en>Jan 2018 — May 2021</span></div>
+      <div>
+        <h4 style="font-size:17px;font-weight:700;margin:0 0 3px"><span data-ru>IT Support · Семейный IT-сервис</span><span data-en>IT Support · Family IT service</span></h4>
+        <div style="font-size:13.5px;color:#1A56A8;margin-bottom:9px"><span data-ru>Египет</span><span data-en>Egypt</span></div>
+        <p style="font-size:14px;color:#5A6875;line-height:1.65;margin:0"><span data-ru>Ремонт, сборка и модернизация ПК и периферии, настройка сетей и кабельной инфраструктуры, администрирование Windows Server (2016/2019) и Active Directory, монтаж систем видеонаблюдения, обслуживание оргтехники.</span><span data-en>Repair, assembly and upgrades of PCs and peripherals, network and cabling setup, Windows Server (2016/2019) and Active Directory administration, CCTV installation, office equipment maintenance.</span></p>
+      </div>
+    </div>
+    <div data-tl-row="" style="display:grid;grid-template-columns:minmax(104px,180px) minmax(0,1fr);gap:6px 24px;padding:24px 0;border-top:1px solid #E6EAF0">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#8A96A3">2025 — 2027</div>
+      <div>
+        <h4 style="font-size:17px;font-weight:700;margin:0 0 3px"><span data-ru>Магистратура — Программная инженерия</span><span data-en>Master's — Software Engineering</span></h4>
+        <div style="font-size:13.5px;color:#1A56A8;margin-bottom:9px"><span data-ru>ИТИС, Казанский федеральный университет</span><span data-en>ITIS, Kazan Federal University</span></div>
+        <p style="font-size:14px;color:#5A6875;line-height:1.65;margin:0"><span data-ru>Профиль «Искусственный интеллект в разработке цифровых продуктов».</span><span data-en>Track: Artificial Intelligence in digital product development.</span></p>
+      </div>
+    </div>
+    <div data-tl-row="" style="display:grid;grid-template-columns:minmax(104px,180px) minmax(0,1fr);gap:6px 24px;padding:24px 0;border-top:1px solid #E6EAF0">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#8A96A3">2021 — 2025</div>
+      <div>
+        <h4 style="font-size:17px;font-weight:700;margin:0 0 3px"><span data-ru>Бакалавриат — Программная инженерия</span><span data-en>Bachelor's — Software Engineering</span></h4>
+        <div style="font-size:13.5px;color:#1A56A8;margin-bottom:9px"><span data-ru>ИТИС, Казанский федеральный университет</span><span data-en>ITIS, Kazan Federal University</span></div>
+        <p style="font-size:14px;color:#0F1720;font-weight:600;line-height:1.65;margin:0"><span data-ru>★ Диплом с отличием (красный диплом)</span><span data-en>★ Graduated with honors</span></p>
+      </div>
+    </div>
+    <div data-tl-row="" style="display:grid;grid-template-columns:minmax(104px,180px) minmax(0,1fr);gap:6px 24px;padding:24px 0;border-top:1px solid #E6EAF0;border-bottom:1px solid #E6EAF0">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#8A96A3">2024 — 2025</div>
+      <div>
+        <h4 style="font-size:17px;font-weight:700;margin:0 0 3px"><span data-ru>Проф. переподготовка — «Разработка платформ управления данными»</span><span data-en>Professional retraining — Data platform development</span></h4>
+        <div style="font-size:13.5px;color:#1A56A8;margin-bottom:9px"><span data-ru>КФУ · 252 часа · квалификация «Программист»</span><span data-en>KFU · 252 hours · qualification: Programmer</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="achievements" style="max-width:1080px;margin:0 auto;padding:clamp(48px,7vw,72px) clamp(16px,4vw,28px) 0">
+  <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:32px">
+    <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#1A56A8">// 05</span>
+    <span style="font-size:clamp(22px,3vw,28px);font-weight:700;letter-spacing:-.6px"><span data-ru>Награды и сертификаты</span><span data-en>Awards & certificates</span></span>
+    <span style="flex:1;height:1px;background:#E6EAF0;align-self:center"></span>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 40px">
+    <div style="display:grid;grid-template-columns:minmax(56px,64px) minmax(0,1fr);gap:6px 18px;align-items:baseline;padding:16px 0;border-top:1px solid #E6EAF0">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#1A56A8">2025</div>
+      <div style="font-size:14.5px;line-height:1.5;color:#0F1720;text-wrap:pretty"><span data-ru>Призёр международной олимпиады «Open Doors: Russian Scholarship Project» — профиль «Прикладная математика и ИИ»</span><span data-en>Prize winner, Open Doors: Russian Scholarship Project — Applied Mathematics & AI track</span></div>
+    </div>
+    <div style="display:grid;grid-template-columns:minmax(56px,64px) minmax(0,1fr);gap:6px 18px;align-items:baseline;padding:16px 0;border-top:1px solid #E6EAF0">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#1A56A8">2025</div>
+      <div style="font-size:14.5px;line-height:1.5;color:#0F1720;text-wrap:pretty"><span data-ru>Лучший иностранный выпускник ИТИС КФУ</span><span data-en>Best international graduate, ITIS KFU</span></div>
+    </div>
+    <div style="display:grid;grid-template-columns:minmax(56px,64px) minmax(0,1fr);gap:6px 18px;align-items:baseline;padding:16px 0;border-top:1px solid #E6EAF0">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#1A56A8">2025</div>
+      <div style="font-size:14.5px;line-height:1.5;color:#0F1720;text-wrap:pretty"><span data-ru>Всероссийский математический диктант — 15/15, Т-Образование</span><span data-en>All-Russian mathematics dictation — 15/15, T-Education</span></div>
+    </div>
+    <div style="display:grid;grid-template-columns:minmax(56px,64px) minmax(0,1fr);gap:6px 18px;align-items:baseline;padding:16px 0;border-top:1px solid #E6EAF0">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#1A56A8">2025</div>
+      <div style="font-size:14.5px;line-height:1.5;color:#0F1720;text-wrap:pretty"><span data-ru>Благодарственные письма АНО «ФК «Рубин» за подготовку и проведение турнира «Кубок Востока»</span><span data-en>Letters of appreciation from FC Rubin for organising the Kubok Vostoka tournament</span></div>
+    </div>
+    <div style="display:grid;grid-template-columns:minmax(56px,64px) minmax(0,1fr);gap:6px 18px;align-items:baseline;padding:16px 0;border-top:1px solid #E6EAF0">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#1A56A8">2025</div>
+      <div style="font-size:14.5px;line-height:1.5;color:#0F1720;text-wrap:pretty"><span data-ru>Благодарственное письмо проректора КФУ за вклад в развитие студенческого самоуправления</span><span data-en>Letter of appreciation from the KFU vice-rector for contribution to student self-governance</span></div>
+    </div>
+    <div style="display:grid;grid-template-columns:minmax(56px,64px) minmax(0,1fr);gap:6px 18px;align-items:baseline;padding:16px 0;border-top:1px solid #E6EAF0">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#1A56A8">2024</div>
+      <div style="font-size:14.5px;line-height:1.5;color:#0F1720;text-wrap:pretty"><span data-ru>Полуфиналист олимпиады «Волга-IT’24» — «Искусственный интеллект и анализ данных»</span><span data-en>Semi-finalist, Volga-IT'24 — Artificial Intelligence & Data Analysis</span></div>
+    </div>
+    <div style="display:grid;grid-template-columns:minmax(56px,64px) minmax(0,1fr);gap:6px 18px;align-items:baseline;padding:16px 0;border-top:1px solid #E6EAF0">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#1A56A8">2024</div>
+      <div style="font-size:14.5px;line-height:1.5;color:#0F1720;text-wrap:pretty"><span data-ru>Speaker Certificate — Sharjah International Conference on AI &amp; Linguistics (SICAL), ОАЭ</span><span data-en>Speaker Certificate — Sharjah International Conference on AI &amp; Linguistics (SICAL), UAE</span></div>
+    </div>
+    <div style="display:grid;grid-template-columns:minmax(56px,64px) minmax(0,1fr);gap:6px 18px;align-items:baseline;padding:16px 0;border-top:1px solid #E6EAF0">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#1A56A8">2024</div>
+      <div style="font-size:14.5px;line-height:1.5;color:#0F1720;text-wrap:pretty"><span data-ru>Сертификат «Консультант в области развития цифровой грамотности населения (цифровой куратор)»</span><span data-en>Certificate: Digital literacy consultant (digital curator)</span></div>
+    </div>
+    <div style="display:grid;grid-template-columns:minmax(56px,64px) minmax(0,1fr);gap:6px 18px;align-items:baseline;padding:16px 0;border-top:1px solid #E6EAF0">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#1A56A8">2024</div>
+      <div style="font-size:14.5px;line-height:1.5;color:#0F1720;text-wrap:pretty"><span data-ru>Сертификат участника очного этапа конкурса «Студент года КФУ»</span><span data-en>Certificate: on-site finalist, KFU Student of the Year</span></div>
+    </div>
+    <div style="display:grid;grid-template-columns:minmax(56px,64px) minmax(0,1fr);gap:6px 18px;align-items:baseline;padding:16px 0;border-top:1px solid #E6EAF0">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#1A56A8">2022</div>
+      <div style="font-size:14.5px;line-height:1.5;color:#0F1720;text-wrap:pretty"><span data-ru>Благодарственное письмо директора ИТИС КФУ за вклад в студенческую жизнь института</span><span data-en>Letter of appreciation from the ITIS KFU director for contribution to student life</span></div>
+    </div>
+    <div style="display:grid;grid-template-columns:minmax(56px,64px) minmax(0,1fr);gap:6px 18px;align-items:baseline;padding:16px 0;border-top:1px solid #E6EAF0;border-bottom:1px solid #E6EAF0">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#1A56A8">2022</div>
+      <div style="font-size:14.5px;line-height:1.5;color:#0F1720;text-wrap:pretty"><span data-ru>Благодарственные письма директора ИТИС КФУ за наставничество (тьюторство)</span><span data-en>Letters of appreciation from the ITIS KFU director for mentoring (tutoring)</span></div>
+    </div>
+  </div>
+</section>
+
+
+<section id="contact" style="max-width:1080px;margin:0 auto;padding:clamp(56px,8vw,84px) clamp(16px,4vw,28px) 0;text-align:center">
+  <h2 style="font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-1.2px;margin:0 0 12px"><span data-ru>Нужна <span style="color:#1A56A8">IT-помощь?</span></span><span data-en>Need <span style="color:#1A56A8">IT help?</span></span></h2>
+  <p style="color:#5A6875;font-size:16px;margin:0 auto 30px;max-width:520px;text-wrap:pretty"><span data-ru>Открыт к позициям инженера техподдержки, системного администратора и инженера сетевой инфраструктуры. На месте или гибрид, готов к переезду.</span><span data-en>Open to roles as a support engineer, system administrator or network infrastructure engineer. On-site or hybrid, open to relocation.</span></p>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+    <a href="mailto:hossameid752@gmail.com" style="display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:500;color:#0F1720;background:#FFFFFF;border:1px solid #D9DFE8;padding:12px 20px;border-radius:9px;text-decoration:none" class="hv3"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M22 7l-10 5L2 7"></path></svg>hossameid752@gmail.com</a>
+    <a href="https://t.me/enghossameid" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:500;color:#0F1720;background:#FFFFFF;border:1px solid #D9DFE8;padding:12px 20px;border-radius:9px;text-decoration:none" class="hv3"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M22 3L2 10.5l6 2.3L18 6l-8 8.5v4l3-3 4 3z"></path></svg>@enghossameid</a>
+    <a href="https://wa.me/79272478920" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:500;color:#0F1720;background:#FFFFFF;border:1px solid #D9DFE8;padding:12px 20px;border-radius:9px;text-decoration:none" class="hv6"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.6 2 2.18 6.42 2.18 11.86c0 1.74.46 3.44 1.32 4.94L2 22l5.36-1.4a9.85 9.85 0 0 0 4.68 1.19h.01c5.43 0 9.85-4.42 9.85-9.86C21.9 6.42 17.47 2 12.04 2Zm5.77 14.09c-.24.68-1.4 1.3-1.94 1.35-.52.05-1 .24-3.37-.7-2.83-1.12-4.63-3.99-4.77-4.18-.14-.19-1.14-1.52-1.14-2.9 0-1.38.72-2.06.98-2.34.26-.28.56-.35.75-.35.19 0 .38 0 .54.01.17.01.41-.07.64.49.24.57.81 1.96.88 2.1.07.14.12.31.02.5-.09.19-.14.31-.28.47-.14.16-.3.36-.42.48-.14.14-.29.29-.12.57.16.28.73 1.2 1.56 1.95 1.07.95 1.98 1.25 2.26 1.39.28.14.44.12.61-.07.16-.19.7-.82.89-1.1.19-.28.37-.23.63-.14.26.09 1.65.78 1.93.92.28.14.47.21.54.33.07.12.07.68-.17 1.35Z"></path></svg>WhatsApp</a>
+    <a href="tel:+79272478920" style="display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:500;color:#0F1720;background:#FFFFFF;border:1px solid #D9DFE8;padding:12px 20px;border-radius:9px;text-decoration:none" class="hv3"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>+7 927 247-89-20</a>
+    <a href="CV_Hossam_Eid_IT.pdf" download="" style="display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:600;color:#FFFFFF;background:#1A56A8;border:1px solid #1A56A8;padding:12px 20px;border-radius:9px;text-decoration:none" class="hv4"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg><span data-ru>Скачать резюме</span><span data-en>Download CV</span></a>
+  </div>
+</section>
+
+<footer style="border-top:1px solid #E6EAF0;margin-top:72px;padding:26px 0">
+  <div style="max-width:1080px;margin:0 auto;padding:0 clamp(16px,4vw,28px);text-align:center;font-family:'JetBrains Mono',monospace;font-size:12px;color:#8A96A3">© 2026 Hossam Eid · Kazan · IT Support &amp; SysAdmin</div>
 </footer>
+
+</div>
+
 
 <script>
 function setLang(l){
-  document.body.className=l;
-  document.getElementById('ru-btn').classList.toggle('active',l==='ru');
-  document.getElementById('en-btn').classList.toggle('active',l==='en');
-  document.documentElement.lang=l;
+  document.body.className = l;
+  document.documentElement.lang = l;
+  document.getElementById('ru-btn').classList.toggle('active', l === 'ru');
+  document.getElementById('en-btn').classList.toggle('active', l === 'en');
+  try { localStorage.setItem('portfolio-lang', l); } catch(e) {}
 }
-const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+try { var saved = localStorage.getItem('portfolio-lang'); if (saved) { setLang(saved); } } catch(e) {}
 </script>
 </body>
 </html>
